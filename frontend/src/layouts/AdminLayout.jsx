@@ -8,7 +8,7 @@ export default function AdminLayout({ children }) {
   if (!getToken()) { navigate("/admin/login", true); return null; }
   return <div className="admin-shell">
     <aside>
-      <div className="brand light"><span className="brand-mark">W</span><span>WCC Admin<small>Content workspace</small></span></div>
+      <div className="brand light"><img className="brand-logo admin-logo" src="/images/wcc-logo.png" alt="Waigani Christian College crest" /><span>WCC Admin<small>Content workspace</small></span></div>
       <nav>{items.map(([path, label]) => <NavLink key={label} end={!path} to={`/admin/${path}`}>{label}</NavLink>)}</nav>
       <button className="text-button" onClick={() => { setToken(null); go("/admin/login"); }}>Sign out</button>
     </aside>
