@@ -63,3 +63,13 @@ class MediaPayload(ContentPayload):
     alt_text: str = ""
     display_order: int = 0
     published: bool = True
+
+
+class PagePayload(ContentPayload):
+    title: str = Field(min_length=2, max_length=200)
+    slug: str = Field(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+    eyebrow: str = Field(default="", max_length=100)
+    summary: str = ""
+    body: str = ""
+    image_url: str | None = None
+    published: bool = True

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { api } from "../services/api";
 import { Link } from "../services/router";
 
 const slides = [
@@ -8,17 +9,20 @@ const slides = [
   { image: "/images/slides/learning-environment.png", eyebrow: "Connected learning", title: "Local study with international opportunity.", copy: "Diploma and bachelor pathways designed for your next chapter.", alt: "Students in a connected university learning environment" },
 ];
 
-const programs = ["Early Childhood Education", "Accounting & Finance", "Business Administration"];
+const fallbackPrograms = [{ id: 1, title: "Early Childhood Education", award: "Diploma", duration: "2 years" }, { id: 2, title: "Accounting & Finance", award: "Bachelor", duration: "4 years" }, { id: 3, title: "Business Administration", award: "Bachelor", duration: "4 years" }];
 
 export default function HomePage() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [programs, setPrograms] = useState(fallbackPrograms);
 
   useEffect(() => {
     if (paused) return undefined;
     const timer = window.setInterval(() => setActiveSlide(current => (current + 1) % slides.length), 6000);
     return () => window.clearInterval(timer);
   }, [paused]);
+
+  useEffect(() => { api("/programs").then(items => { if (items.length) setPrograms(items.slice(0, 3)); }).catch(() => {}); }, []);
 
   const showSlide = index => setActiveSlide((index + slides.length) % slides.length);
   return <>
@@ -30,7 +34,7 @@ export default function HomePage() {
     </section>
     <section className="trust-strip"><span>In partnership with</span><strong>Philippine Christian University</strong><span>Programs undergoing DHERST accreditation</span></section>
     <section className="section split"><div><p className="eyebrow">Study at WCC</p><h2>Programs shaped for Papua New Guinea</h2></div><p className="section-copy">Build practical skills, strong character and the confidence to serve your community. Our programs connect learning with real experience.</p></section>
-    <section className="program-grid">{programs.map((program, index) => <article key={program}><span>0{index + 1}</span><h3>{program}</h3><p>{index ? "Four-year bachelor program" : "Two-year diploma program"}</p><Link to="/programs">View program →</Link></article>)}</section>
+    <section className="program-grid">{programs.map((program, index) => <article key={program.id || program.title}><span>0{index + 1} · {program.award}</span><h3>{program.title}</h3><p>{program.duration}</p><Link to="/programs">View program →</Link></article>)}</section>
     <section className="cta"><p className="eyebrow">Your next chapter</p><h2>A place to learn, belong and make a difference.</h2><Link className="button cream" to="/contact">Talk to admissions</Link></section>
   </>;
 }

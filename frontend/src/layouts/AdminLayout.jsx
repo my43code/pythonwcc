@@ -1,7 +1,7 @@
 import { getToken, setToken } from "../services/api";
 import { NavLink, navigate, useNavigate } from "../services/router";
 
-const items = [["", "Overview"], ["staff", "Staff"], ["programs", "Programs"], ["news", "News"], ["events", "Events"], ["media", "Media"]];
+const items = [["", "Overview"], ["staff", "Staff"], ["programs", "Programs"], ["pages", "Website Pages"], ["news", "News"], ["events", "Events"], ["media", "Media"], ["inquiries", "Enquiries"]];
 
 export default function AdminLayout({ children }) {
   const go = useNavigate();

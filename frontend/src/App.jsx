@@ -1,9 +1,13 @@
 import AdminLayout from "./layouts/AdminLayout";
 import SiteLayout from "./layouts/SiteLayout";
 import DashboardPage from "./admin/DashboardPage";
+import ContactInboxPage from "./admin/ContactInboxPage";
 import ResourcePage from "./admin/ResourcePage";
 import HomePage from "./pages/HomePage";
-import InfoPage from "./pages/InfoPage";
+import ContactPage from "./pages/ContactPage";
+import DynamicPage from "./pages/DynamicPage";
+import GalleryPage from "./pages/GalleryPage";
+import LeadershipPage from "./pages/LeadershipPage";
 import LoginPage from "./pages/LoginPage";
 import NewsPage from "./pages/NewsPage";
 import ProgramsPage from "./pages/ProgramsPage";
@@ -14,21 +18,21 @@ export default function App() {
   if (path === "/admin/login") return <LoginPage />;
   if (path === "/admin" || path.startsWith("/admin/")) {
     const resource = path.split("/")[2];
-    return <AdminLayout path={path}>{resource ? <ResourcePage resource={resource} /> : <DashboardPage />}</AdminLayout>;
+    return <AdminLayout path={path}>{resource === "inquiries" ? <ContactInboxPage /> : resource ? <ResourcePage resource={resource} /> : <DashboardPage />}</AdminLayout>;
   }
   const pages = {
     "/": <HomePage />, "/programs": <ProgramsPage />, "/news": <NewsPage />,
-    "/about": <InfoPage eyebrow="About WCC" title="Faith, learning and service." description="Waigani Christian College provides Christ-centred tertiary education that equips students to thrive spiritually, academically and professionally." points={["A welcoming learning community", "Education grounded in Christian character", "Pathways designed for Papua New Guinea"]} />,
-    "/vision-mission": <InfoPage eyebrow="Vision & Mission" title="Transformative education with a clear purpose." description="We aim to develop Christ-centred transformational leaders who value unity in diversity and pursue academic excellence." points={["Faith-first formation", "Globally relevant learning", "Ethical leadership and lifelong service"]} />,
-    "/history": <InfoPage eyebrow="Our History" title="From humble beginnings to a growing tertiary institution." description="WCC began with a commitment to give young people another opportunity through disciplined, faith-based education." points={["Founded through community vision", "More than three decades of service", "Expanding tertiary opportunities in PNG"]} />,
-    "/director": <InfoPage eyebrow="Director's Message" title="Education can transform families, communities and the nation." description="Our leadership remains committed to creating accessible pathways and helping students discover the future God has prepared for them." />,
-    "/leadership": <InfoPage eyebrow="Leadership Team" title="People who lead with courage, compassion and accountability." description="Meet the academic and administrative leaders responsible for guiding the WCC learning community." action={{ label: "Contact WCC", path: "/contact" }} />,
-    "/gallery": <InfoPage eyebrow="Images & Videos" title="Experience life around the WCC campus." description="Explore classrooms, student activities, institutional milestones and community events captured by our communications team." action={{ label: "View news and events", path: "/news" }} />,
-    "/admissions": <InfoPage eyebrow="Admissions" title="Applications are open for the 2026 academic year." description="Past and present Grade 12 students can apply for WCC diploma and bachelor pathways offered through the PCU partnership." points={["Review the eligibility checklist", "Prepare your supporting documents", "Submit by email or at the WCC tertiary wing"]} action={{ label: "Contact admissions", path: "/contact" }} />,
-    "/e-learning": <InfoPage eyebrow="E-Learning" title="Access learning wherever your studies take you." description="WCC students can connect with digital learning resources and internationally supported course delivery." points={["Online learning resources", "Flexible access to course materials", "Academic support and student guidance"]} />,
-    "/facilities": <InfoPage eyebrow="Campus Life" title="Spaces designed for learning, connection and growth." description="WCC provides classrooms, conference facilities and practical learning environments in Port Moresby." points={["Modern learning spaces", "Conference and collaboration rooms", "A safe, welcoming campus community"]} />,
-    "/alumni": <InfoPage eyebrow="Alumni" title="Your connection to WCC continues after graduation." description="Our alumni community celebrates graduates, strengthens professional relationships and encourages service across Papua New Guinea." action={{ label: "Stay connected", path: "/contact" }} />,
-    "/contact": <InfoPage eyebrow="Contact Us" title="Start your WCC journey." description="Port Moresby, Papua New Guinea · +675 342 4899 / 342 4905 · info@wcc.ac.pg" action={{ label: "Explore programs", path: "/programs" }} />,
+    "/about": <DynamicPage slug="overview" fallback={{ eyebrow: "About WCC", summary: "Faith, learning and service.", body: "Waigani Christian College provides Christ-centred tertiary education that equips students to thrive spiritually, academically and professionally." }} />,
+    "/vision-mission": <DynamicPage slug="vision-mission" fallback={{ eyebrow: "Vision & Mission", summary: "Transformative education with a clear purpose.", body: "We aim to develop Christ-centred transformational leaders who value unity in diversity and pursue academic excellence." }} />,
+    "/history": <DynamicPage slug="history" fallback={{ eyebrow: "Our History", summary: "From humble beginnings to a growing tertiary institution.", body: "WCC began with a commitment to give young people another opportunity through disciplined, faith-based education." }} />,
+    "/director": <DynamicPage slug="director-message" fallback={{ eyebrow: "Director's Message", summary: "Education can transform families, communities and the nation.", body: "Our leadership remains committed to creating accessible pathways for every student." }} />,
+    "/leadership": <LeadershipPage />,
+    "/gallery": <GalleryPage />,
+    "/admissions": <DynamicPage slug="admissions" fallback={{ eyebrow: "Admissions", summary: "Applications are open for the 2026 academic year.", body: "Past and present Grade 12 students can apply for WCC diploma and bachelor pathways offered through the PCU partnership." }} />,
+    "/e-learning": <DynamicPage slug="e-learning" fallback={{ eyebrow: "E-Learning", summary: "Access learning wherever your studies take you.", body: "Connect with digital learning resources and internationally supported course delivery." }} />,
+    "/facilities": <DynamicPage slug="facilities" fallback={{ eyebrow: "Campus Life", summary: "Spaces designed for learning, connection and growth.", body: "WCC provides classrooms, conference facilities and practical learning environments in Port Moresby." }} />,
+    "/alumni": <DynamicPage slug="alumni" fallback={{ eyebrow: "Alumni", summary: "Your connection to WCC continues after graduation.", body: "Our alumni community celebrates graduates and encourages service across Papua New Guinea." }} />,
+    "/contact": <ContactPage />,
   };
   if (!pages[path]) { navigate("/", true); return null; }
   return <SiteLayout>{pages[path]}</SiteLayout>;

@@ -7,6 +7,7 @@ const config = {
   news: { title: "News & announcements", fields: [["title", "Headline"], ["slug", "URL slug"], ["category", "Category"], ["excerpt", "Excerpt", "textarea"], ["body", "Article", "textarea"], ["image_url", "Image URL"], ["published_at", "Publish date", "datetime-local"]] },
   events: { title: "Events", fields: [["title", "Event title"], ["slug", "URL slug"], ["venue", "Venue"], ["starts_at", "Starts", "datetime-local"], ["ends_at", "Ends", "datetime-local"], ["summary", "Summary", "textarea"], ["description", "Description", "textarea"], ["registration_url", "Registration URL"]] },
   media: { title: "Media library", fields: [["title", "Title"], ["media_type", "Type (image or video)"], ["url", "Media URL"], ["thumbnail_url", "Thumbnail URL"], ["alt_text", "Accessible description"]] },
+  pages: { title: "Website pages", fields: [["title", "Page title"], ["slug", "Page slug"], ["eyebrow", "Section label"], ["summary", "Main heading", "textarea"], ["body", "Page content", "textarea"], ["image_url", "Feature image URL"]] },
 };
 
 export default function ResourcePage({ resource }) {
