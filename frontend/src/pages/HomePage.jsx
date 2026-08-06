@@ -1,12 +1,32 @@
+import { useEffect, useState } from "react";
 import { Link } from "../services/router";
+
+const slides = [
+  { image: "/images/slides/pcu-delegates.jpg", eyebrow: "PCU–WCC partnership", title: "Internationally aligned education, right here in Port Moresby.", copy: "Applications are now open for the 2026 academic year.", alt: "Philippine Christian University delegates welcomed to Waigani Christian College" },
+  { image: "/images/slides/leadership-team.jpg", eyebrow: "Christ-centred leadership", title: "A college community committed to your future.", copy: "Learn with people who believe in faith, excellence and service.", alt: "Waigani Christian College leadership team" },
+  { image: "/images/slides/students-campus.jpg", eyebrow: "Life at WCC", title: "Grow in knowledge. Lead with purpose.", copy: "Build practical skills and the confidence to serve Papua New Guinea.", alt: "Students walking on the Waigani Christian College campus" },
+  { image: "/images/slides/learning-environment.png", eyebrow: "Connected learning", title: "Local study with international opportunity.", copy: "Diploma and bachelor pathways designed for your next chapter.", alt: "Students in a connected university learning environment" },
+];
 
 const programs = ["Early Childhood Education", "Accounting & Finance", "Business Administration"];
 
 export default function HomePage() {
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return undefined;
+    const timer = window.setInterval(() => setActiveSlide(current => (current + 1) % slides.length), 6000);
+    return () => window.clearInterval(timer);
+  }, [paused]);
+
+  const showSlide = index => setActiveSlide((index + slides.length) % slides.length);
   return <>
-    <section className="hero">
-      <div><p className="eyebrow">Applications open for 2026</p><h1>Grow in knowledge.<br /><em>Lead with purpose.</em></h1><p className="lead">Internationally aligned tertiary programs, delivered in Port Moresby through a community built on faith, service and excellence.</p><div className="actions"><Link className="button" to="/programs">Explore programs</Link><Link className="button ghost" to="/about">Discover WCC</Link></div></div>
-      <div className="hero-card"><span className="verse">Matthew 6:33</span><blockquote>“Seek first the kingdom of God and His righteousness.”</blockquote><div className="hero-stat"><strong>2026</strong><span>Admissions<br />now open</span></div></div>
+    <section className="home-slider" aria-roledescription="carousel" aria-label="WCC campus highlights" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      {slides.map((slide, index) => <div className={`home-slide ${index === activeSlide ? "active" : ""}`} aria-hidden={index !== activeSlide} key={slide.image}><img src={slide.image} alt={index === activeSlide ? slide.alt : ""} /><div className="home-slide-overlay" /><div className="home-slide-content"><p className="eyebrow">{slide.eyebrow}</p><h1>{slide.title}</h1><p>{slide.copy}</p><div className="actions"><Link className="button gold" to="/programs">Explore programs</Link><Link className="button outline-light" to="/admissions">Admissions information</Link></div></div></div>)}
+      <button className="slider-arrow previous" type="button" aria-label="Previous slide" onClick={() => showSlide(activeSlide - 1)}>‹</button><button className="slider-arrow next" type="button" aria-label="Next slide" onClick={() => showSlide(activeSlide + 1)}>›</button>
+      <div className="slider-controls"><div>{slides.map((slide, index) => <button type="button" key={slide.image} className={index === activeSlide ? "active" : ""} aria-label={`Show slide ${index + 1}`} aria-current={index === activeSlide ? "true" : undefined} onClick={() => showSlide(index)} />)}</div><button className="pause-button" type="button" onClick={() => setPaused(value => !value)} aria-label={paused ? "Play slideshow" : "Pause slideshow"}>{paused ? "▶" : "Ⅱ"}</button></div>
+      <Link className="slider-announcement" to="/news"><span>Latest announcement</span><strong>2026 applications and campus events</strong><b>→</b></Link>
     </section>
     <section className="trust-strip"><span>In partnership with</span><strong>Philippine Christian University</strong><span>Programs undergoing DHERST accreditation</span></section>
     <section className="section split"><div><p className="eyebrow">Study at WCC</p><h2>Programs shaped for Papua New Guinea</h2></div><p className="section-copy">Build practical skills, strong character and the confidence to serve your community. Our programs connect learning with real experience.</p></section>

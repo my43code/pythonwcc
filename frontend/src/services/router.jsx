@@ -18,8 +18,11 @@ export function navigate(to, replace = false) {
 
 export const useNavigate = () => (to, options = {}) => navigate(to, options.replace);
 
-export function Link({ to, children, className = "", ...props }) {
-  return <a href={to} className={className} onClick={event => { if (!event.ctrlKey && !event.metaKey) { event.preventDefault(); navigate(to); } }} {...props}>{children}</a>;
+export function Link({ to, children, className = "", onClick, ...props }) {
+  return <a href={to} className={className} onClick={event => {
+    onClick?.(event);
+    if (!event.defaultPrevented && !event.ctrlKey && !event.metaKey) { event.preventDefault(); navigate(to); }
+  }} {...props}>{children}</a>;
 }
 
 export function NavLink({ to, children, className = "", end = false }) {
