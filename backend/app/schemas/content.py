@@ -10,9 +10,11 @@ class ContentPayload(BaseModel):
 class StaffPayload(ContentPayload):
     name: str = Field(min_length=2, max_length=120)
     title: str = Field(min_length=2, max_length=160)
+    position: str = ""
     bio: str = ""
     email: EmailStr | None = None
     phone: str | None = None
+    linkedin_url: str | None = None
     photo_url: str | None = None
     display_order: int = 0
     published: bool = True

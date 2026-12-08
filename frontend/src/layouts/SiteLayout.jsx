@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { api } from "../services/api";
 import { Link, NavLink } from "../services/router";
 
 const menus = [
@@ -35,6 +36,28 @@ function ContactIcon({ name }) {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d={paths[name]} /></svg>;
 }
 
+function NewsTicker() {
+  const [headlines, setHeadlines] = useState([]);
+  useEffect(() => {
+    api("/news").then(items => {
+      if (items.length) setHeadlines(items.slice(0, 5));
+    }).catch(() => {});
+  }, []);
+  if (!headlines.length) return null;
+  const doubled = [...headlines, ...headlines];
+  return <div className="news-ticker" aria-label="Latest news updates">
+    <span className="ticker-label">Latest Updates</span>
+    <div className="ticker-track">
+      <div className="ticker-content">
+        {doubled.map((item, index) => <Link key={`${item.id}-${index}`} to="/news" className="ticker-item">
+          <span className="ticker-dot" />
+          {item.title}
+        </Link>)}
+      </div>
+    </div>
+  </div>;
+}
+
 export default function SiteLayout({ children }) {
   const [openMenu, setOpenMenu] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -55,32 +78,41 @@ export default function SiteLayout({ children }) {
   }, [searchOpen]);
 
   const closeNavigation = () => { setOpenMenu(null); setMobileOpen(false); };
+
   return <div className="site-shell">
     <a className="skip-link" href="#main-content">Skip to main content</a>
     <div className="utility-bar"><span>Matthew 6:33 · Seek first the kingdom of God</span><div><a href="tel:+6753424899">+675 342 4899</a><Link to="/admissions">Admissions</Link><Link to="/admin/login">Staff login</Link></div></div>
     <header className="site-header">
-      <Link className="brand" to="/"><img className="brand-logo" src="/images/wcc-logo.png" alt="Waigani Christian College crest" /><span>Waigani Christian College<small>Tertiary Education</small><em className="brand-verse">“But seek ye first the kingdom of God, and His righteousness; and all these things shall be added unto you.” — Matthew 6:33</em></span></Link>
+      <Link className="brand" to="/"><img className="brand-logo" src="/images/wcc-logo.png" alt="Waigani Christian College crest" /><span>Waigani Christian College<small>Tertiary Education</small><em className="brand-verse">"But seek ye first the kingdom of God, and His righteousness; and all these things shall be added unto you." — Matthew 6:33</em></span></Link>
       <button className="mobile-menu-button" type="button" aria-label="Toggle navigation" aria-expanded={mobileOpen} onClick={() => setMobileOpen(value => !value)}><span /><span /><span /></button>
       <nav className={mobileOpen ? "open" : ""} aria-label="Main navigation" onClickCapture={event => { if (event.target.closest("a")) closeNavigation(); }}>
         <NavLink to="/" end>Home</NavLink>
         {menus.map(menu => <div className={`nav-group ${openMenu === menu.label ? "open" : ""}`} key={menu.label} onMouseEnter={() => setOpenMenu(menu.label)} onMouseLeave={() => setOpenMenu(null)}>
-          <button type="button" aria-expanded={openMenu === menu.label} onClick={() => setOpenMenu(current => current === menu.label ? null : menu.label)}>{menu.label}<span aria-hidden="true">⌄</span></button>
-          <div className="dropdown-menu"><div><p>{menu.label}</p><Link className="dropdown-feature" to={menu.path}>Explore {menu.label}<span>→</span></Link></div><div>{menu.items.map(([label, path]) => <NavLink key={path} to={path}>{label}<span>→</span></NavLink>)}</div></div>
+          <button type="button" aria-expanded={openMenu === menu.label} onClick={() => setOpenMenu(current => current === menu.label ? null : menu.label)}>{menu.label}<span aria-hidden="true">{"⌄"}</span></button>
+          <div className="dropdown-menu"><div><p>{menu.label}</p><Link className="dropdown-feature" to={menu.path}>Explore {menu.label}<span>{"→"}</span></Link></div><div>{menu.items.map(([label, path]) => <NavLink key={path} to={path}>{label}<span>{"→"}</span></NavLink>)}</div></div>
         </div>)}
         <NavLink to="/contact">Contact Us</NavLink>
       </nav>
       <div className="header-actions"><button className="search-button" type="button" aria-label="Search WCC website" aria-expanded={searchOpen} onClick={() => setSearchOpen(value => !value)}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg><span>Search</span></button><Link className="button small" to="/admissions">Apply Now</Link></div>
     </header>
-    {searchOpen && <section className="site-search" role="search"><div className="search-inner"><div className="search-title"><p className="eyebrow">Search WCC</p><h2>What can we help you find?</h2></div><label><span className="sr-only">Search pages</span><input ref={searchInput} type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search programs, admissions, facilities and more" /></label><button className="search-close" type="button" aria-label="Close search" onClick={() => setSearchOpen(false)}>×</button><div className="search-results">{results.length ? results.map(([title, path]) => <Link key={path} to={path} onClick={() => setSearchOpen(false)}>{title}<span>→</span></Link>) : <p>No matching pages. Try “programs” or “admissions”.</p>}</div></div></section>}
+    {searchOpen && <section className="site-search" role="search"><div className="search-inner"><div className="search-title"><p className="eyebrow">Search WCC</p><h2>What can we help you find?</h2></div><label><span className="sr-only">Search pages</span><input ref={searchInput} type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search programs, admissions, facilities and more" /></label><button className="search-close" type="button" aria-label="Close search" onClick={() => setSearchOpen(false)}>{"×"}</button><div className="search-results">{results.length ? results.map(([title, path]) => <Link key={path} to={path} onClick={() => setSearchOpen(false)}>{title}<span>{"→"}</span></Link>) : <p>No matching pages. Try "programs" or "admissions".</p>}</div></div></section>}
+    <NewsTicker />
     <main id="main-content">{children}</main>
     <footer className="site-footer">
       <div className="footer-grid">
-        <div className="footer-about"><div className="brand light"><img className="brand-logo footer-logo" src="/images/wcc-logo.png" alt="Waigani Christian College crest" /><span>Waigani Christian College<small>Tertiary Education</small></span></div><blockquote>“But seek ye first the kingdom of God, and His righteousness; and all these things shall be added unto you.” <cite>Matthew 6:33</cite></blockquote><p>Christ-centred tertiary education that equips students to learn, lead and serve Papua New Guinea.</p><div className="social-links"><a href="https://www.facebook.com/share/g/1KCUh8WdS6/" target="_blank" rel="noreferrer" aria-label="WCC on Facebook"><SocialIcon name="facebook" /></a><a href="https://www.youtube.com/channel/UCST6gzxMCCitWLwJFh7Znrg" target="_blank" rel="noreferrer" aria-label="WCC on YouTube"><SocialIcon name="youtube" /></a><a href="https://www.linkedin.com/company/waigani-christian-college/posts/?feedView=all&viewAsMember=true" target="_blank" rel="noreferrer" aria-label="WCC on LinkedIn"><SocialIcon name="linkedin" /></a></div></div>
+        <div className="footer-about"><div className="brand light"><img className="brand-logo footer-logo" src="/images/wcc-logo.png" alt="Waigani Christian College crest" /><span>Waigani Christian College<small>Tertiary Education</small></span></div><blockquote>"But seek ye first the kingdom of God, and His righteousness; and all these things shall be added unto you." <cite>Matthew 6:33</cite></blockquote><p>Christ-centred tertiary education that equips students to learn, lead and serve Papua New Guinea.</p><div className="social-links"><a href="https://www.facebook.com/share/g/1KCUh8WdS6/" target="_blank" rel="noreferrer" aria-label="WCC on Facebook"><SocialIcon name="facebook" /></a><a href="https://www.youtube.com/channel/UCST6gzxMCCitWLwJFh7Znrg" target="_blank" rel="noreferrer" aria-label="WCC on YouTube"><SocialIcon name="youtube" /></a><a href="https://www.linkedin.com/company/waigani-christian-college/posts/?feedView=all&viewAsMember=true" target="_blank" rel="noreferrer" aria-label="WCC on LinkedIn"><SocialIcon name="linkedin" /></a></div></div>
         <div className="footer-links"><strong>Explore WCC</strong><Link to="/about">About Us</Link><Link to="/programs">Programs</Link><Link to="/admissions">Admissions</Link><Link to="/news">News & Events</Link><Link to="/contact">Contact Us</Link></div>
-        <div className="footer-links"><strong>Student Links</strong><a href="https://myportal.pcu.edu.ph" target="_blank" rel="noreferrer">PCU MyPortal ↗</a><a href="https://bluebook.pcu.edu.ph" target="_blank" rel="noreferrer">PCU Learning System ↗</a><a href="https://apply.dherst.gov.pg" target="_blank" rel="noreferrer">DHERST NOAS ↗</a><Link to="/e-learning">E-Learning</Link><Link to="/admin/login">Staff Login</Link></div>
+        <div className="footer-links"><strong>Student Links</strong><a href="https://myportal.pcu.edu.ph" target="_blank" rel="noreferrer">PCU MyPortal {"↗"}</a><a href="https://bluebook.pcu.edu.ph" target="_blank" rel="noreferrer">PCU Learning System {"↗"}</a><a href="https://apply.dherst.gov.pg" target="_blank" rel="noreferrer">DHERST NOAS {"↗"}</a><Link to="/e-learning">E-Learning</Link><Link to="/admin/login">Staff Login</Link></div>
         <div className="footer-contact"><strong>Contact Us</strong><p><ContactIcon name="location" /><span>Waigani Christian College<br />Port Moresby, Papua New Guinea</span></p><p><ContactIcon name="phone" /><a href="tel:+6753424899">+675 342 4899 / 342 4905</a></p><p><ContactIcon name="email" /><a href="mailto:info@wcc.ac.pg">info@wcc.ac.pg</a></p></div>
       </div>
-      <div className="footer-bottom"><span>© 2026 Waigani Christian College — Tertiary Education. All rights reserved.</span><div><Link to="/vision-mission">Vision & Mission</Link><Link to="/contact">Contact & Directions</Link></div></div>
+      <div className="footer-bottom">
+        <span>{"©"} 2026 Waigani Christian College {"—"} Tertiary Education. All rights reserved.</span>
+        <div>
+          <Link to="/vision-mission">Vision & Mission</Link>
+          <Link to="/contact">Contact & Directions</Link>
+          <Link to="/admin/login" className="admin-login-link">{"🔒"} Admin</Link>
+        </div>
+      </div>
     </footer>
   </div>;
 }

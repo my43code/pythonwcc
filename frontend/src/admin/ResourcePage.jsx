@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { api } from "../services/api";
 
 const config = {
-  staff: { title: "Staff profiles", fields: [["name", "Full name"], ["title", "Position"], ["email", "Email", "email"], ["phone", "Phone"], ["photo_url", "Photo URL"], ["bio", "Biography", "textarea"]] },
+  staff: { title: "Staff profiles", fields: [["name", "Full name"], ["title", "Title / Role"], ["position", "Position / Department"], ["email", "Email", "email"], ["phone", "Phone"], ["linkedin_url", "LinkedIn URL"], ["photo_url", "Photo URL"], ["bio", "Biography", "textarea"]] },
   programs: { title: "Academic programs", fields: [["title", "Program title"], ["slug", "URL slug"], ["award", "Award"], ["duration", "Duration"], ["summary", "Summary", "textarea"], ["description", "Description", "textarea"], ["image_url", "Image URL"]] },
   news: { title: "News & announcements", fields: [["title", "Headline"], ["slug", "URL slug"], ["category", "Category"], ["excerpt", "Excerpt", "textarea"], ["body", "Article", "textarea"], ["image_url", "Image URL"], ["published_at", "Publish date", "datetime-local"]] },
   events: { title: "Events", fields: [["title", "Event title"], ["slug", "URL slug"], ["venue", "Venue"], ["starts_at", "Starts", "datetime-local"], ["ends_at", "Ends", "datetime-local"], ["summary", "Summary", "textarea"], ["description", "Description", "textarea"], ["registration_url", "Registration URL"]] },
@@ -20,7 +20,7 @@ export default function ResourcePage({ resource }) {
   async function save(event) {
     event.preventDefault(); setError("");
     const payload = Object.fromEntries(Object.entries(form).filter(([key]) => !["id", "created_at", "updated_at"].includes(key)));
-    for (const key of ["email", "phone", "photo_url", "image_url", "thumbnail_url", "venue", "registration_url", "ends_at", "published_at"]) if (payload[key] === "") payload[key] = null;
+    for (const key of ["email", "phone", "photo_url", "image_url", "thumbnail_url", "venue", "registration_url", "ends_at", "published_at", "linkedin_url"]) if (payload[key] === "") payload[key] = null;
     if (resource === "programs") { payload.entry_requirements = payload.entry_requirements || []; payload.featured = Boolean(payload.featured); }
     if (resource === "staff" || resource === "media") payload.display_order = Number(payload.display_order || 0);
     try { await api(`/${resource}${editing ? `/${editing.id}` : ""}`, { method: editing ? "PUT" : "POST", body: JSON.stringify(payload) }); setEditing(null); setForm(empty); await load(); }
