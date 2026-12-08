@@ -1,4 +1,5 @@
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
+export const apiUrl = path => `${API_URL.replace(/[/]$/, "")}${path}`;
 
 export const getToken = () => localStorage.getItem("wcc_admin_token");
 export const setToken = (token) => token
@@ -7,10 +8,10 @@ export const setToken = (token) => token
 
 export async function api(path, options = {}) {
   const token = getToken();
-  const response = await fetch(`${API_URL}${path}`, {
+  const response = await fetch(apiUrl(path), {
     ...options,
     headers: {
-      "Content-Type": "application/json",
+      ...(options.body instanceof FormData ? {} : { "Content-Type": "application/json" }),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...options.headers,
     },

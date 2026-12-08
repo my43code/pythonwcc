@@ -25,6 +25,8 @@ class ProgramPayload(ContentPayload):
     slug: str = Field(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
     award: str = Field(min_length=2, max_length=120)
     duration: str = Field(min_length=1, max_length=80)
+    fees: str = Field(default="", max_length=500)
+    requirements_file: str | None = Field(default=None, pattern=r"^[a-f0-9]{32}[.]pdf$")
     summary: str = ""
     description: str = ""
     entry_requirements: list[str] = []

@@ -10,15 +10,13 @@ const slides = [
   { image: "/images/slides/learning-environment.png", eyebrow: "Connected learning", title: "Local study with international opportunity.", copy: "Diploma and bachelor pathways designed for your next chapter.", alt: "Students in a connected university learning environment" },
 ];
 
-const fallbackPrograms = [{ id: 1, title: "Early Childhood Education", award: "Diploma", duration: "2 years" }, { id: 2, title: "Accounting & Finance", award: "Bachelor", duration: "4 years" }, { id: 3, title: "Business Administration", award: "Bachelor", duration: "4 years" }];
-
 export default function HomePage() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [programs, setPrograms] = useState(fallbackPrograms);
+  const [programs, setPrograms] = useState([]);
   const [news, setNews] = useState([]);
   const [heroTextVisible, setHeroTextVisible] = useState(false);
-  const revealRef = useScrollReveal();
+  const revealRef = useScrollReveal({ contentKey: programs });
 
   useEffect(() => {
     if (paused) return undefined;
@@ -27,7 +25,7 @@ export default function HomePage() {
   }, [paused]);
 
   useEffect(() => {
-    api("/programs").then(items => { if (items.length) setPrograms(items.slice(0, 3)); }).catch(() => {});
+    api("/programs?limit=3").then(setPrograms).catch(() => {});
     api("/news").then(items => { if (items.length) setNews(items.slice(0, 3)); }).catch(() => {});
   }, []);
 

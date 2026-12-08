@@ -23,6 +23,6 @@ export default function useScrollReveal(options = {}) {
     );
     element.querySelectorAll(".reveal").forEach(el => observer.observe(el));
     return () => observer.disconnect();
-  }, [options.threshold, options.rootMargin]);
+  }, [options.threshold, options.rootMargin, options.contentKey]);
   return ref;
 }
