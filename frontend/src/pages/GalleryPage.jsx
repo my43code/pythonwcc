@@ -16,14 +16,15 @@ export default function GalleryPage() {
   const visible = filter === "all" ? items : items.filter(item => item.media_type === filter.slice(0, -1));
 
   return <div className="page gallery-page" ref={revealRef}>
-    <p className="eyebrow reveal">Images & Videos</p>
-    <h1 className="reveal">Experience life around the WCC campus.</h1>
-    <p className="lead narrow reveal">Classrooms, student activities, institutional milestones and community events published by the WCC team.</p>
-    <div className="gallery-filters reveal">
+    <div className="section-line reveal" />
+    <p className="eyebrow reveal-left">Images & Videos</p>
+    <h1 className="reveal-left" style={{ transitionDelay: "0.1s" }}>Experience life around the WCC campus.</h1>
+    <p className="lead narrow reveal-left" style={{ transitionDelay: "0.2s" }}>Classrooms, student activities, institutional milestones and community events published by the WCC team.</p>
+    <div className="gallery-filters reveal" style={{ transitionDelay: "0.3s" }}>
       {["all", "images", "videos"].map(value => <button key={value} className={filter === value ? "active" : ""} onClick={() => setFilter(value)}>{value}</button>)}
     </div>
     {visible.length ? <div className="media-grid">
-      {visible.map((item, index) => <article key={item.id} className="reveal" style={{ transitionDelay: `${index * 0.08}s` }}>
+      {visible.map((item, index) => <article key={item.id} className="reveal-scale img-zoom card-lift card-shine" style={{ transitionDelay: `${index * 0.1}s` }}>
         {item.media_type === "image" ? <img src={item.url} alt={item.alt_text || item.title} loading="lazy" /> : <a className="video-card" href={item.url} target="_blank" rel="noreferrer">{item.thumbnail_url ? <img src={item.thumbnail_url} alt={item.alt_text || item.title} /> : <span>{"▶"}</span>}</a>}
         <h2>{item.title}</h2>
       </article>)}

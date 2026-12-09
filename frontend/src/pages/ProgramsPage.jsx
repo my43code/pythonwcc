@@ -14,10 +14,11 @@ export default function ProgramsPage() {
   useEffect(() => { api("/programs").then(setPrograms).catch(() => setFailed(true)); }, []);
 
   return <div className="page" ref={revealRef}>
-    <p className="eyebrow reveal">Academic programs</p>
-    <h1 className="reveal">Find the path that fits your calling.</h1>
-    <p className="lead narrow reveal">Every program combines classroom learning, practical experience and service to community.</p>
-    {programs?.length > 0 && <label>Search programs
+    <div className="section-line reveal" />
+    <p className="eyebrow reveal-left">Academic programs</p>
+    <h1 className="reveal-left" style={{ transitionDelay: "0.1s" }}>Find the path that fits your calling.</h1>
+    <p className="lead narrow reveal-left" style={{ transitionDelay: "0.2s" }}>Every program combines classroom learning, practical experience and service to community.</p>
+    {programs?.length > 0 && <label className="reveal" style={{ transitionDelay: "0.3s" }}>Search programs
       <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Program name or qualification" />
     </label>}
     <div className="catalog">
@@ -25,7 +26,7 @@ export default function ProgramsPage() {
       {!failed && !programs && <p role="status">Loading programs…</p>}
       {programs?.length === 0 && <p>No programs are published yet.</p>}
       {programs?.length > 0 && matches.length === 0 && <p role="status">No programs match your search.</p>}
-      {matches?.map((program, index) => <article key={program.id} className="reveal" style={{ transitionDelay: `${index * 0.08}s` }}>
+      {matches?.map((program, index) => <article key={program.id} className={`reveal card-lift card-shine ${index % 2 === 0 ? "" : ""}`} style={{ transitionDelay: `${index * 0.1}s` }}>
         <span>{program.award}</span>
         <h2>{program.title}</h2>
         <p>{program.summary}</p>
@@ -35,7 +36,7 @@ export default function ProgramsPage() {
         {program.entry_requirements?.length > 0 && <><h3>Entry requirements</h3><ul>
           {program.entry_requirements.map((requirement, position) => <li key={position}>{requirement}</li>)}
         </ul></>}
-        {program.requirements_file && <a href={apiUrl(`/programs/${program.id}/requirements`)}>Download entry requirements (PDF)</a>}
+        {program.requirements_file && <a className="anim-underline" href={apiUrl(`/programs/${program.id}/requirements`)}>Download entry requirements (PDF)</a>}
       </article>)}
     </div>
   </div>;

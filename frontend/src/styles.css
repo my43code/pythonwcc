@@ -652,3 +652,284 @@ input:focus,textarea:focus,select:focus { outline:2px solid var(--yellow); borde
   opacity: 1;
   color: var(--yellow);
 }
+
+/* ═══════ Directional scroll reveals ═══════ */
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-48px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-right {
+  opacity: 0;
+  transform: translateX(48px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.88);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-left.revealed, .reveal-right.revealed, .reveal-scale.revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* ═══════ Image hover zoom ═══════ */
+.img-zoom { overflow: hidden; }
+.img-zoom img {
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.img-zoom:hover img {
+  transform: scale(1.08);
+}
+
+/* ═══════ Image clip reveal ═══════ */
+.img-clip-reveal {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.img-clip-reveal.revealed {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ═══════ Card hover effects ═══════ */
+.card-lift {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s;
+}
+.card-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.1);
+}
+.card-shine { position: relative; overflow: hidden; }
+.card-shine::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.12) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.65s;
+  z-index: 1;
+  pointer-events: none;
+}
+.card-shine:hover::before {
+  transform: translateX(100%);
+}
+
+/* ═══════ Gradient shimmer text ═══════ */
+.shimmer-text {
+  background: linear-gradient(110deg, var(--red) 0%, var(--yellow) 40%, var(--red) 60%, var(--yellow) 100%);
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 5s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+}
+
+/* ═══════ Floating / bobbing ═══════ */
+.float-anim { animation: floatBob 5s ease-in-out infinite; }
+.float-anim-slow { animation: floatBob 7s ease-in-out infinite; }
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+/* ═══════ Spinning decorative element ═══════ */
+.spin-slow { animation: spinSlow 28s linear infinite; }
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ═══════ Page enter transition ═══════ */
+.page-transition {
+  animation: pageEnter 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════ Button ripple on click ═══════ */
+.button { position: relative; overflow: hidden; }
+.button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s, opacity 0.4s;
+  opacity: 0;
+}
+.button:active::after {
+  width: 350px;
+  height: 350px;
+  opacity: 1;
+  transition: 0s;
+}
+
+/* ═══════ Animated underline links ═══════ */
+.anim-underline { position: relative; display: inline-block; }
+.anim-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: currentColor;
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.anim-underline:hover::after { width: 100%; }
+
+/* ═══════ CTA glow pulse ═══════ */
+.glow-pulse {
+  animation: glowPulse 2.5s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(210, 10, 23, 0.4); }
+  50% { box-shadow: 0 0 0 14px rgba(210, 10, 23, 0); }
+}
+
+/* ═══════ Background gradient animation ═══════ */
+.bg-gradient-anim {
+  background-size: 200% 200% !important;
+  animation: gradientMove 8s ease infinite;
+}
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ═══════ Ken Burns on hero slides ═══════ */
+.home-slide.active > img {
+  animation: kenBurns 7s ease-out forwards;
+}
+@keyframes kenBurns {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+/* ═══════ Decorative elements ═══════ */
+.deco-ring {
+  position: absolute;
+  border: 2px solid;
+  border-radius: 50%;
+  opacity: 0.1;
+  pointer-events: none;
+}
+.deco-dot {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ═══════ Section divider line ═══════ */
+.section-line {
+  width: 60px;
+  height: 3px;
+  background: var(--red);
+  margin-bottom: 20px;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+}
+.revealed .section-line, .section-line.revealed {
+  transform: scaleX(1);
+}
+
+/* ═══════ Header scroll shrink ═══════ */
+.site-header {
+  transition: box-shadow 0.35s, background-color 0.3s;
+}
+.site-header.scrolled {
+  box-shadow: 0 4px 28px rgba(0, 0, 0, 0.09);
+}
+.brand-verse {
+  max-height: 40px;
+  overflow: hidden;
+  transition: max-height 0.35s, opacity 0.25s;
+}
+.site-header.scrolled .brand-verse {
+  max-height: 0;
+  opacity: 0;
+}
+
+/* ═══════ Stats row ═══════ */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 65px 5vw;
+  gap: 20px;
+  text-align: center;
+}
+.stat-item { padding: 20px 15px; }
+.stat-number {
+  display: block;
+  font-family: "Libre Franklin", sans-serif;
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--red);
+  margin-bottom: 8px;
+}
+.stat-label {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+/* ═══════ Footer reveal styling ═══════ */
+.footer-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.footer-reveal.revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* ═══════ Enhanced reduced motion ═══════ */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-left, .reveal-right, .reveal-scale,
+  .img-clip-reveal, .footer-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    clip-path: none;
+  }
+  .shimmer-text {
+    animation: none;
+    -webkit-text-fill-color: var(--red);
+  }
+  .float-anim, .float-anim-slow, .spin-slow,
+  .glow-pulse, .bg-gradient-anim {
+    animation: none;
+  }
+  .page-transition { animation: none; opacity: 1; transform: none; }
+  .card-shine::before { display: none; }
+  .home-slide.active > img { animation: none; }
+  .section-line { transform: scaleX(1); transition: none; }
+}
+
+/* ═══════ Stats responsive ═══════ */
+@media (max-width: 768px) {
+  .stats-row { grid-template-columns: 1fr 1fr; padding: 50px 24px; }
+}
+@media (max-width: 430px) {
+  .stats-row { grid-template-columns: 1fr 1fr; padding: 40px 20px; gap: 12px; }
+  .stat-item { padding: 14px 10px; }
+}

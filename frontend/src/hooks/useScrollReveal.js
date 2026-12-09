@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
 
+const REVEAL_SELECTORS = ".reveal, .reveal-left, .reveal-right, .reveal-scale, .img-clip-reveal, .footer-reveal";
+
 export default function useScrollReveal(options = {}) {
   const ref = useRef(null);
   useEffect(() => {
@@ -7,7 +9,7 @@ export default function useScrollReveal(options = {}) {
     if (!element) return;
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) {
-      element.querySelectorAll(".reveal").forEach(el => el.classList.add("revealed"));
+      element.querySelectorAll(REVEAL_SELECTORS).forEach(el => el.classList.add("revealed"));
       return;
     }
     const observer = new IntersectionObserver(
@@ -21,7 +23,7 @@ export default function useScrollReveal(options = {}) {
       },
       { threshold: options.threshold || 0.12, rootMargin: options.rootMargin || "0px 0px -40px 0px" },
     );
-    element.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    element.querySelectorAll(REVEAL_SELECTORS).forEach(el => observer.observe(el));
     return () => observer.disconnect();
   }, [options.threshold, options.rootMargin, options.contentKey]);
   return ref;

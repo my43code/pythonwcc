@@ -19,14 +19,15 @@ export default function LeadershipPage() {
   }, []);
 
   return <div className="page leadership-page" ref={revealRef}>
-    <p className="eyebrow">Leadership Team</p>
-    <h1 className="reveal">People who lead with courage, compassion and accountability.</h1>
-    <p className="lead narrow reveal">Meet the academic and administrative leaders responsible for guiding the WCC learning community.</p>
+    <div className="section-line reveal" />
+    <p className="eyebrow reveal-left">Leadership Team</p>
+    <h1 className="reveal-left" style={{ transitionDelay: "0.1s" }}>People who lead with courage, compassion and accountability.</h1>
+    <p className="lead narrow reveal-left" style={{ transitionDelay: "0.2s" }}>Meet the academic and administrative leaders responsible for guiding the WCC learning community.</p>
 
     {loading ? <div className="content-loading">Loading leadership profiles…</div> : staff.length ? (
       <div className="leadership-grid">
-        {staff.map((person, index) => <article key={person.id} className="reveal" style={{ transitionDelay: `${index * 0.1}s` }}>
-          <div className="profile-photo">
+        {staff.map((person, index) => <article key={person.id} className={`${index % 2 === 0 ? "reveal-left" : "reveal-right"} card-lift`} style={{ transitionDelay: `${index * 0.12}s` }}>
+          <div className="profile-photo img-zoom">
             {person.photo_url ? <img src={person.photo_url} alt={person.name} /> : <span>{person.name.split(" ").map(part => part[0]).slice(0, 2).join("")}</span>}
           </div>
           <div>
