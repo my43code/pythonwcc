@@ -11,6 +11,7 @@ import LeadershipPage from "./pages/LeadershipPage";
 import LoginPage from "./pages/LoginPage";
 import NewsPage from "./pages/NewsPage";
 import ProgramsPage from "./pages/ProgramsPage";
+import SiteMapPage from "./pages/SiteMapPage";
 import { navigate, usePath } from "./services/router";
 
 export default function App() {
@@ -33,6 +34,7 @@ export default function App() {
     "/facilities": <DynamicPage slug="facilities" fallback={{ eyebrow: "Campus Life", summary: "Spaces designed for learning, connection and growth.", body: "WCC provides classrooms, conference facilities and practical learning environments in Port Moresby." }} />,
     "/alumni": <DynamicPage slug="alumni" fallback={{ eyebrow: "Alumni", summary: "Your connection to WCC continues after graduation.", body: "Our alumni community celebrates graduates and encourages service across Papua New Guinea." }} />,
     "/contact": <ContactPage />,
+    "/sitemap": <SiteMapPage />,
   };
   if (!pages[path]) { navigate("/", true); return null; }
   return <SiteLayout>{pages[path]}</SiteLayout>;

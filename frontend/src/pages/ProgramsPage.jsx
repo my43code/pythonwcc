@@ -5,7 +5,11 @@ import useScrollReveal from "../hooks/useScrollReveal";
 export default function ProgramsPage() {
   const [programs, setPrograms] = useState(null);
   const [failed, setFailed] = useState(false);
-  const revealRef = useScrollReveal({ contentKey: programs });
+  const [query, setQuery] = useState("");
+  const matches = programs?.filter(program =>
+    [program.title, program.award, program.summary].join(" ").toLowerCase().includes(query.trim().toLowerCase()),
+  );
+  const revealRef = useScrollReveal({ contentKey: matches?.map(program => program.id).join(",") });
 
   useEffect(() => { api("/programs").then(setPrograms).catch(() => setFailed(true)); }, []);
 
@@ -13,11 +17,15 @@ export default function ProgramsPage() {
     <p className="eyebrow reveal">Academic programs</p>
     <h1 className="reveal">Find the path that fits your calling.</h1>
     <p className="lead narrow reveal">Every program combines classroom learning, practical experience and service to community.</p>
+    {programs?.length > 0 && <label>Search programs
+      <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Program name or qualification" />
+    </label>}
     <div className="catalog">
       {failed && <p role="alert">Programs are temporarily unavailable. Please try again later.</p>}
       {!failed && !programs && <p role="status">Loading programs…</p>}
       {programs?.length === 0 && <p>No programs are published yet.</p>}
-      {programs?.map((program, index) => <article key={program.id} className="reveal" style={{ transitionDelay: `${index * 0.08}s` }}>
+      {programs?.length > 0 && matches.length === 0 && <p role="status">No programs match your search.</p>}
+      {matches?.map((program, index) => <article key={program.id} className="reveal" style={{ transitionDelay: `${index * 0.08}s` }}>
         <span>{program.award}</span>
         <h2>{program.title}</h2>
         <p>{program.summary}</p>
