@@ -22,3 +22,15 @@ export async function api(path, options = {}) {
   }
   return response.status === 204 ? null : response.json();
 }
+
+export async function uploadImage(file) {
+  const form = new FormData();
+  form.append("file", file);
+  return api("/uploads/image", { method: "POST", body: form });
+}
+
+export async function uploadDocument(file) {
+  const form = new FormData();
+  form.append("file", file);
+  return api("/uploads/document", { method: "POST", body: form });
+}

@@ -3,10 +3,12 @@ import SiteLayout from "./layouts/SiteLayout";
 import DashboardPage from "./admin/DashboardPage";
 import ContactInboxPage from "./admin/ContactInboxPage";
 import ResourcePage from "./admin/ResourcePage";
-import HomePage from "./pages/HomePage";
+import ApplicationPage from "./pages/ApplicationPage";
 import ContactPage from "./pages/ContactPage";
 import DynamicPage from "./pages/DynamicPage";
+import FeesPage from "./pages/FeesPage";
 import GalleryPage from "./pages/GalleryPage";
+import HomePage from "./pages/HomePage";
 import LeadershipPage from "./pages/LeadershipPage";
 import LoginPage from "./pages/LoginPage";
 import NewsPage from "./pages/NewsPage";
@@ -33,6 +35,8 @@ export default function App() {
     "/e-learning": <DynamicPage slug="e-learning" fallback={{ eyebrow: "E-Learning", summary: "Access learning wherever your studies take you.", body: "Connect with digital learning resources and internationally supported course delivery." }} />,
     "/facilities": <DynamicPage slug="facilities" fallback={{ eyebrow: "Campus Life", summary: "Spaces designed for learning, connection and growth.", body: "WCC provides classrooms, conference facilities and practical learning environments in Port Moresby." }} />,
     "/alumni": <DynamicPage slug="alumni" fallback={{ eyebrow: "Alumni", summary: "Your connection to WCC continues after graduation.", body: "Our alumni community celebrates graduates and encourages service across Papua New Guinea." }} />,
+    "/fees": <FeesPage />,
+    "/apply": <ApplicationPage />,
     "/contact": <ContactPage />,
     "/sitemap": <SiteMapPage />,
   };

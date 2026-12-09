@@ -3,15 +3,21 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .config import get_settings
 from .routers import (
+    applications,
     auth,
+    banners,
     contact,
+    documents,
     events,
     media,
     news,
     pages,
     programs,
     settings,
+    slides,
     staff,
+    testimonials,
+    uploads,
 )
 
 configuration = get_settings()
@@ -25,7 +31,13 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-for router in (auth.router, contact.router, staff.router, programs.router, news.router, events.router, media.router, pages.router, settings.router):
+for router in (
+    auth.router, contact.router, staff.router, programs.router,
+    news.router, events.router, media.router, pages.router,
+    settings.router, slides.router, documents.router,
+    testimonials.router, banners.router, applications.router,
+    uploads.router,
+):
     app.include_router(router, prefix=configuration.api_prefix)
 
 

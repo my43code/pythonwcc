@@ -8,7 +8,14 @@ from supabase import Client
 from ..dependencies import get_current_admin, get_supabase
 
 
-def build_crud_router(table: str, schema: type[BaseModel], prefix: str, tag: str) -> APIRouter:
+def build_crud_router(
+    table: str,
+    schema: type[BaseModel],
+    prefix: str,
+    tag: str,
+    order_field: str = "created_at",
+    order_ascending: bool = False,
+) -> APIRouter:
     router = APIRouter(prefix=prefix, tags=[tag])
 
     @router.get("")
@@ -18,7 +25,7 @@ def build_crud_router(table: str, schema: type[BaseModel], prefix: str, tag: str
     ) -> list[dict]:
         return (
             client.table(table).select("*").eq("published", True)
-            .order("created_at", desc=True).limit(limit).execute().data or []
+            .order(order_field, desc=not order_ascending).limit(limit).execute().data or []
         )
 
     @router.get("/admin")
@@ -27,7 +34,7 @@ def build_crud_router(table: str, schema: type[BaseModel], prefix: str, tag: str
         _admin: Annotated[dict, Depends(get_current_admin)],
         limit: int = Query(250, ge=1, le=500),
     ) -> list[dict]:
-        return client.table(table).select("*").order("created_at", desc=True).limit(limit).execute().data or []
+        return client.table(table).select("*").order(order_field, desc=not order_ascending).limit(limit).execute().data or []
 
     @router.get("/{item_id}")
     def get_item(item_id: UUID, client: Annotated[Client, Depends(get_supabase)]) -> dict:

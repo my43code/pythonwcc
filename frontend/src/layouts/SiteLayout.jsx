@@ -5,7 +5,7 @@ import useScrollReveal from "../hooks/useScrollReveal";
 
 const menus = [
   { label: "About Us", path: "/about", items: [["Overview", "/about"], ["Vision & Mission", "/vision-mission"], ["History", "/history"], ["Director's Message", "/director"], ["Leadership Team", "/leadership"], ["Images & Videos", "/gallery"]] },
-  { label: "Academics", path: "/programs", items: [["Programs", "/programs"], ["Admissions", "/admissions"], ["E-Learning", "/e-learning"]] },
+  { label: "Academics", path: "/programs", items: [["Programs", "/programs"], ["Fee Structure", "/fees"], ["Admissions", "/admissions"], ["Apply Online", "/apply"], ["E-Learning", "/e-learning"]] },
   { label: "Campus Life", path: "/facilities", items: [["Facilities", "/facilities"], ["News & Events", "/news"], ["Alumni", "/alumni"]] },
 ];
 
@@ -14,7 +14,9 @@ const searchablePages = [
   ["Vision & Mission", "/vision-mission", "Christian values purpose mission"], ["History", "/history", "WCC story and beginnings"],
   ["Director's Message", "/director", "Message from the director"], ["Leadership Team", "/leadership", "College leaders and staff"],
   ["Images & Videos", "/gallery", "Campus media gallery"], ["Programs", "/programs", "Diploma bachelor degrees courses"],
-  ["Admissions", "/admissions", "Apply eligibility requirements 2026"], ["E-Learning", "/e-learning", "Online learning student portal"],
+  ["Fee Structure", "/fees", "Tuition program costs fee schedule download"],
+  ["Admissions", "/admissions", "Apply eligibility requirements 2026"], ["Apply Online", "/apply", "Application form submit enrol"],
+  ["E-Learning", "/e-learning", "Online learning student portal"],
   ["Facilities", "/facilities", "Campus classrooms conference room"], ["News & Events", "/news", "Announcements college events"],
   ["Alumni", "/alumni", "Graduates and alumni community"], ["Contact Us", "/contact", "Phone email location Port Moresby"],
 ];
