@@ -1921,3 +1921,190 @@ input:focus,textarea:focus,select:focus { outline:2px solid var(--yellow); borde
 @media (max-width: 430px) {
   .sitemap-grid { grid-template-columns: 1fr; }
 }
+
+/* ═══════ Director profile (director-message page) ═══════ */
+.director-profile {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 50px;
+  align-items: start;
+  padding: 40px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--red);
+}
+.director-photo {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  background: var(--cream);
+}
+.director-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.director-initials {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-size: 60px;
+  font-weight: 700;
+  color: var(--red);
+  font-family: "Libre Franklin", sans-serif;
+}
+.director-info .eyebrow { margin-bottom: 8px; }
+.director-info h2 { font-size: clamp(26px, 3vw, 36px); margin-bottom: 6px; }
+.director-title {
+  color: var(--red);
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+.director-bio p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 14px;
+}
+.director-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 768px) {
+  .director-profile {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 24px;
+  }
+  .director-photo { max-width: 240px; }
+}
+
+/* ═══════ News author / meta ═══════ */
+.news-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  margin: 8px 0 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.news-author {
+  font-weight: 700;
+  color: var(--dark);
+}
+.news-body p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  margin-top: 10px;
+}
+
+/* ═══════ News video embed ═══════ */
+.news-video-embed {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #000;
+}
+.news-video-embed iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ═══════ Featured media row (second image + video) ═══════ */
+.featured-media-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+.featured-media-img {
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+.featured-media-img img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ═══════ News card (grid) ═══════ */
+.news-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.news-card-image { overflow: hidden; }
+.news-card-image img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+.news-card-body { padding: 20px; }
+.news-card-body h3 { font-size: 17px; margin-bottom: 8px; }
+.news-card-body p { color: var(--muted); font-size: 13px; line-height: 1.65; margin: 0; }
+.news-card-extra { padding: 0 20px 20px; }
+.news-thumb {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+}
+
+/* ═══════ Email application box ═══════ */
+.email-apply-box {
+  text-align: center;
+  padding: 50px 40px;
+  background: var(--white);
+  border: 2px solid var(--line);
+  border-top: 5px solid var(--red);
+  max-width: 640px;
+  margin: 0 auto;
+}
+.email-apply-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+.email-apply-box h2 {
+  font-size: clamp(22px, 3vw, 28px);
+  margin-bottom: 10px;
+}
+.email-apply-box > p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.email-apply-address {
+  display: inline-block;
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 700;
+  color: var(--red);
+  margin: 14px 0;
+  word-break: break-all;
+  text-decoration: none;
+  border-bottom: 2px solid var(--red);
+  padding-bottom: 2px;
+  transition: color 0.2s;
+}
+.email-apply-address:hover { color: var(--dark); }
+@media (max-width: 520px) {
+  .email-apply-box { padding: 32px 20px; }
+}

@@ -39,10 +39,13 @@ class ProgramPayload(ContentPayload):
 class NewsPayload(ContentPayload):
     title: str = Field(min_length=2, max_length=200)
     slug: str = Field(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+    author_name: str = Field(default="", max_length=120)
     excerpt: str = ""
     body: str = ""
     category: str = "Announcement"
     image_url: str | None = None
+    image2_url: str | None = None
+    video_url: str | None = None
     published_at: datetime | None = None
     published: bool = False
 

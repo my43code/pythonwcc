@@ -4,7 +4,7 @@ import { api, uploadImage, uploadDocument } from "../services/api";
 const config = {
   staff: { title: "Staff profiles", fields: [["name", "Full name"], ["title", "Title / Role"], ["position", "Position / Department"], ["email", "Email", "email"], ["phone", "Phone"], ["linkedin_url", "LinkedIn URL"], ["photo_url", "Photo URL", "image"], ["bio", "Biography", "textarea"]] },
   programs: { title: "Academic programs", fields: [["title", "Program title"], ["slug", "URL slug"], ["award", "Qualification (e.g. Bachelor or Diploma)"], ["duration", "Duration"], ["fees", "Fees (include currency and billing period)"], ["fees_breakdown", "Fees breakdown (line by line)", "textarea"], ["entry_requirements", "Entry requirements (one per line)", "textarea"], ["summary", "Summary", "textarea"], ["description", "Description", "textarea"], ["image_url", "Program image", "image"]] },
-  news: { title: "News & announcements", fields: [["title", "Headline"], ["slug", "URL slug"], ["category", "Category"], ["excerpt", "Excerpt", "textarea"], ["body", "Article", "textarea"], ["image_url", "Cover image", "image"], ["published_at", "Publish date", "datetime-local"]] },
+  news: { title: "News & announcements", fields: [["title", "Headline"], ["slug", "URL slug"], ["author_name", "Author name"], ["category", "Category"], ["excerpt", "Excerpt", "textarea"], ["body", "Article", "textarea"], ["image_url", "Cover image", "image"], ["image2_url", "Second image (optional)", "image"], ["video_url", "Video URL (YouTube or embed link)"], ["published_at", "Publish date", "datetime-local"]] },
   events: { title: "Events", fields: [["title", "Event title"], ["slug", "URL slug"], ["venue", "Venue"], ["starts_at", "Starts", "datetime-local"], ["ends_at", "Ends", "datetime-local"], ["summary", "Summary", "textarea"], ["description", "Description", "textarea"], ["image_url", "Event image", "image"], ["registration_url", "Registration URL"]] },
   media: { title: "Media library", fields: [["title", "Title"], ["media_type", "Type (image or video)"], ["url", "Media URL", "image"], ["thumbnail_url", "Thumbnail URL", "image"], ["alt_text", "Accessible description"]] },
   pages: { title: "Website pages", fields: [["title", "Page title"], ["slug", "Page slug"], ["eyebrow", "Section label"], ["summary", "Main heading", "textarea"], ["body", "Page content", "textarea"], ["image_url", "Feature image", "image"]] },
@@ -101,7 +101,7 @@ export default function ResourcePage({ resource }) {
     const payload = Object.fromEntries(Object.entries(form).filter(([key]) => !["id", "created_at", "updated_at"].includes(key)));
     const nullableFields = resource === "sections"
       ? ["image_url"]
-      : ["email", "phone", "photo_url", "image_url", "thumbnail_url", "venue", "registration_url", "ends_at", "published_at", "linkedin_url", "starts_at", "link_url", "file_path", "documents_url"];
+      : ["email", "phone", "photo_url", "image_url", "image2_url", "video_url", "thumbnail_url", "venue", "registration_url", "ends_at", "published_at", "linkedin_url", "starts_at", "link_url", "file_path", "documents_url"];
     for (const key of nullableFields) {
       if (payload[key] === "") payload[key] = null;
     }

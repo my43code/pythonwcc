@@ -39,6 +39,8 @@ export default function DynamicPage({ slug, fallback }) {
   const facilities = sections.filter(s => s.section_type === "facility");
   const cta = sections.find(s => s.section_type === "cta");
 
+  const director = slug === "director-message" ? staff.find(s => /director/i.test(s.title) || /director/i.test(s.position)) || staff[0] : null;
+
   return <div className="informational-page" ref={revealRef}>
     {/* ── Hero ── */}
     <section className="info-hero">
@@ -47,6 +49,25 @@ export default function DynamicPage({ slug, fallback }) {
       <h1 className="reveal-left" style={{ transitionDelay: "0.1s" }}>{page.summary || page.title}</h1>
       {paragraphs.slice(0, 2).map((paragraph, index) => <p className="lead narrow reveal-left" key={index} style={{ transitionDelay: `${(index + 2) * 0.1}s` }}>{paragraph}</p>)}
     </section>
+
+    {/* ── Director profile (director-message page) ── */}
+    {slug === "director-message" && director && <section className="section">
+      <div className="director-profile reveal-scale">
+        <div className="director-photo img-zoom card-lift">
+          {director.photo_url ? <img src={director.photo_url} alt={director.name} /> : <span className="director-initials">{director.name.split(" ").map(p => p[0]).slice(0, 2).join("")}</span>}
+        </div>
+        <div className="director-info">
+          <p className="eyebrow reveal-left">From the Director</p>
+          <h2 className="reveal-left" style={{ transitionDelay: "0.1s" }}>{director.name}</h2>
+          <p className="director-title reveal-left" style={{ transitionDelay: "0.15s" }}>{director.title}{director.position ? ` · ${director.position}` : ""}</p>
+          {director.bio && <div className="director-bio reveal-left" style={{ transitionDelay: "0.2s" }}>{director.bio.split(/\n+/).filter(Boolean).map((p, i) => <p key={i}>{p}</p>)}</div>}
+          <div className="director-contact reveal" style={{ transitionDelay: "0.3s" }}>
+            {director.email && <a href={`mailto:${director.email}`} className="staff-link"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3 5h18v14H3V5Zm2 2v.7l7 4.8 7-4.8V7H5Zm14 10V10l-7 4.7L5 10v7h14Z" /></svg>{director.email}</a>}
+            {director.phone && <a href={`tel:${director.phone}`} className="staff-link"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M7.1 3H4.3C3.6 3 3 3.6 3 4.3 3 13.5 10.5 21 19.7 21c.7 0 1.3-.6 1.3-1.3v-2.8c0-.6-.4-1.1-1-1.3l-3-.8c-.5-.1-1 0-1.3.4l-.7.9a14.7 14.7 0 0 1-7.1-7.1l.9-.7c.4-.3.5-.8.4-1.3l-.8-3c-.2-.6-.7-1-1.3-1Z" /></svg>{director.phone}</a>}
+          </div>
+        </div>
+      </div>
+    </section>}
 
     {/* ── Body content with image ── */}
     {(paragraphs.length > 2 || page.image_url) && <section className="section">

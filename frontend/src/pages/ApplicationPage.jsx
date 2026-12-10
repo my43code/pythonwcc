@@ -3,18 +3,21 @@ import { api, apiUrl } from "../services/api";
 import { Link } from "../services/router";
 import useScrollReveal from "../hooks/useScrollReveal";
 
-const initialForm = {
-  full_name: "", date_of_birth: "", gender: "", email: "", phone: "",
-  address: "", previous_school: "", grade12_gpa: "", program_applied: "",
-  personal_statement: "", guardian_name: "", guardian_phone: "", website: "",
-};
-
 const eligibility = [
   "Completed Grade 12 or equivalent qualification",
   "Minimum GPA as required by the chosen program",
   "Proficiency in English (spoken and written)",
   "Personal statement or letter of motivation",
   "Mature-age entry available for applicants 20 years and older who have been out of school for 2+ years",
+];
+
+const requiredDocs = [
+  { icon: "📄", title: "Completed Application Form", desc: "Download and fill in the application form from our downloads section below." },
+  { icon: "📊", title: "Grade 12 Results / Academic Transcript", desc: "Certified copy of your Grade 12 results or equivalent academic transcript." },
+  { icon: "🪪", title: "National ID or Birth Certificate", desc: "A clear copy of your National ID card or certified birth certificate." },
+  { icon: "📸", title: "Passport-Size Photo", desc: "One recent passport-size photograph with a plain background." },
+  { icon: "✍️", title: "Personal Statement", desc: "A written statement about your goals, motivation and why you want to study at WCC." },
+  { icon: "👨‍👩‍👧", title: "Guardian Consent (if under 18)", desc: "Signed consent form from a parent or legal guardian for applicants under 18." },
 ];
 
 const timeline = [
@@ -26,12 +29,11 @@ const timeline = [
   { label: "Classes begin", date: "March 2027", status: "" },
 ];
 
+const EMAIL_ADDRESS = "info@wcc.ac.pg";
+
 export default function ApplicationPage() {
   const [programs, setPrograms] = useState([]);
   const [documents, setDocuments] = useState([]);
-  const [form, setForm] = useState(initialForm);
-  const [status, setStatus] = useState({ type: "", message: "" });
-  const [busy, setBusy] = useState(false);
   const revealRef = useScrollReveal({ contentKey: `${programs.length}` });
 
   useEffect(() => {
@@ -39,22 +41,10 @@ export default function ApplicationPage() {
     api("/documents/category/application").then(setDocuments).catch(() => {});
   }, []);
 
-  async function submit(event) {
-    event.preventDefault();
-    setBusy(true);
-    setStatus({ type: "", message: "" });
-    try {
-      const response = await api("/applications", { method: "POST", body: JSON.stringify(form) });
-      setStatus({ type: "success", message: response.message || "Application submitted successfully! The admissions team will contact you soon." });
-      setForm(initialForm);
-    } catch (error) {
-      setStatus({ type: "error", message: error.message });
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  const set = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
+  const emailSubject = encodeURIComponent("WCC Application – [Your Full Name] – [Program Name]");
+  const emailBody = encodeURIComponent(
+    "Dear WCC Admissions Team,\n\nPlease find attached my application documents for the [Program Name] program.\n\nFull Name: \nPhone: \nProgram: \n\nAttached documents:\n1. Completed application form\n2. Grade 12 results\n3. National ID / Birth certificate\n4. Passport-size photo\n5. Personal statement\n\nThank you.\n\nRegards,\n[Your Name]"
+  );
 
   return <div className="informational-page" ref={revealRef}>
     <section className="info-hero">
@@ -62,21 +52,47 @@ export default function ApplicationPage() {
       <p className="eyebrow reveal-left">Admissions</p>
       <h1 className="reveal-left" style={{ transitionDelay: "0.1s" }}>Apply to Waigani Christian College.</h1>
       <p className="lead narrow reveal-left" style={{ transitionDelay: "0.2s" }}>
-        Start your journey with a Christ-centred tertiary education. Complete the online form below, download the paper application or contact our admissions team for guidance.
+        Start your journey with a Christ-centred tertiary education. Download the application form, prepare your documents and email them to our admissions team.
       </p>
       <div className="actions reveal" style={{ transitionDelay: "0.3s" }}>
-        <a className="button" href="#apply-form">Apply online</a>
+        <a className="button glow-pulse" href={`mailto:${EMAIL_ADDRESS}?subject=${emailSubject}&body=${emailBody}`}>Email your application</a>
         <Link className="button ghost" to="/programs">Browse programs</Link>
       </div>
     </section>
 
     {/* ── Steps ── */}
     <section className="section">
+      <div className="reveal-left" style={{ marginBottom: 30 }}><div className="section-line" /><p className="eyebrow">How to Apply</p><h2>Four simple steps</h2></div>
       <div className="steps-grid reveal">
         <article className="step-card card-lift"><span className="step-num">01</span><h3>Choose your program</h3><p>Browse our diploma and bachelor programs and check the entry requirements for your chosen field.</p></article>
-        <article className="step-card card-lift" style={{ transitionDelay: "0.1s" }}><span className="step-num">02</span><h3>Prepare your documents</h3><p>Gather your Grade 12 results, ID, passport photo and personal statement.</p></article>
-        <article className="step-card card-lift" style={{ transitionDelay: "0.2s" }}><span className="step-num">03</span><h3>Submit your application</h3><p>Apply online below or download and submit a paper form to the admissions office.</p></article>
-        <article className="step-card card-lift" style={{ transitionDelay: "0.3s" }}><span className="step-num">04</span><h3>Receive your offer</h3><p>The admissions team reviews your application and contacts you with an offer and enrolment details.</p></article>
+        <article className="step-card card-lift" style={{ transitionDelay: "0.1s" }}><span className="step-num">02</span><h3>Download the form</h3><p>Download the application form from the documents section below and fill it in completely.</p></article>
+        <article className="step-card card-lift" style={{ transitionDelay: "0.2s" }}><span className="step-num">03</span><h3>Prepare your documents</h3><p>Gather your Grade 12 results, ID, passport photo, personal statement and the completed form.</p></article>
+        <article className="step-card card-lift" style={{ transitionDelay: "0.3s" }}><span className="step-num">04</span><h3>Email your application</h3><p>Send all documents as email attachments to <strong>{EMAIL_ADDRESS}</strong>. You will receive a confirmation reply.</p></article>
+      </div>
+    </section>
+
+    {/* ── Email submission details ── */}
+    <section className="section">
+      <div className="email-apply-box reveal-scale card-lift">
+        <div className="email-apply-icon">📧</div>
+        <h2>Submit your application by email</h2>
+        <p>Attach all required documents to a single email and send to:</p>
+        <a className="email-apply-address" href={`mailto:${EMAIL_ADDRESS}?subject=${emailSubject}&body=${emailBody}`}>{EMAIL_ADDRESS}</a>
+        <p style={{ color: "var(--muted)", fontSize: 13, marginTop: 12 }}>Use the subject line: <strong>WCC Application – [Your Full Name] – [Program Name]</strong></p>
+        <p style={{ color: "var(--muted)", fontSize: 13 }}>The admissions team will review your documents and respond within 5–10 business days.</p>
+        <a className="button" href={`mailto:${EMAIL_ADDRESS}?subject=${emailSubject}&body=${emailBody}`} style={{ marginTop: 20 }}>Open email client</a>
+      </div>
+    </section>
+
+    {/* ── Required documents ── */}
+    <section className="section">
+      <div className="reveal-left" style={{ marginBottom: 30 }}><div className="section-line" /><p className="eyebrow">Required Documents</p><h2>What to include in your email</h2></div>
+      <div className="why-grid">
+        {requiredDocs.map((doc, index) => <article key={index} className="why-card reveal card-lift card-shine" style={{ transitionDelay: `${index * 0.08}s` }}>
+          <span className="why-icon">{doc.icon}</span>
+          <h3>{doc.title}</h3>
+          <p>{doc.desc}</p>
+        </article>)}
       </div>
     </section>
 
@@ -107,6 +123,18 @@ export default function ApplicationPage() {
       </div>
     </section>
 
+    {/* ── Available programs ── */}
+    {programs.length > 0 && <section className="section">
+      <div className="reveal-left" style={{ marginBottom: 30 }}><div className="section-line" /><p className="eyebrow">Programs</p><h2>Choose the program for your future</h2></div>
+      <div className="why-grid">
+        {programs.map((prog, index) => <article key={prog.id} className="why-card reveal card-lift card-shine" style={{ transitionDelay: `${index * 0.1}s` }}>
+          <h3>{prog.title}</h3>
+          <p><strong>{prog.award}</strong> · {prog.duration}</p>
+          {prog.summary && <p style={{ fontSize: 13, color: "var(--muted)" }}>{prog.summary}</p>}
+        </article>)}
+      </div>
+    </section>}
+
     {/* ── Downloadable documents ── */}
     {documents.length > 0 && <section className="section">
       <div className="reveal-left"><div className="section-line" /><p className="eyebrow">Downloads</p><h2>Application documents</h2></div>
@@ -124,54 +152,6 @@ export default function ApplicationPage() {
         </article>)}
       </div>
     </section>}
-
-    {/* ── Online application form ── */}
-    <section id="apply-form" className="contact-form-section reveal-scale" style={{ padding: "0 max(5vw,calc((100vw - 1160px)/2)) 90px" }}>
-      <form onSubmit={submit} className="apply-form">
-        <div className="form-heading"><div className="section-line" /><p className="eyebrow">Online Application</p><h2>Apply now</h2><p style={{ color: "var(--muted)", fontSize: 14 }}>Fields marked with * are required. Your information is kept confidential and used only for admissions purposes.</p></div>
-
-        <div className="form-row">
-          <label>Full name *<input required minLength="2" value={form.full_name} onChange={e => set("full_name", e.target.value)} placeholder="e.g. John Kila" /></label>
-          <label>Date of birth *<input required type="date" value={form.date_of_birth} onChange={e => set("date_of_birth", e.target.value)} /></label>
-        </div>
-        <div className="form-row">
-          <label>Gender *
-            <select required value={form.gender} onChange={e => set("gender", e.target.value)}>
-              <option value="">Select gender</option>
-              <option value="male">Male</option>
-              <option value="female">Female</option>
-              <option value="other">Other</option>
-            </select>
-          </label>
-          <label>Phone number *<input required minLength="4" value={form.phone} onChange={e => set("phone", e.target.value)} placeholder="e.g. +675 7XXX XXXX" /></label>
-        </div>
-        <div className="form-row">
-          <label>Email address *<input required type="email" value={form.email} onChange={e => set("email", e.target.value)} placeholder="e.g. john@email.com" /></label>
-          <label>Postal / home address<input value={form.address} onChange={e => set("address", e.target.value)} placeholder="e.g. Lot 5, Section 12, Waigani NCD" /></label>
-        </div>
-        <div className="form-row">
-          <label>Previous school / institution<input value={form.previous_school} onChange={e => set("previous_school", e.target.value)} placeholder="e.g. Wardstrip Secondary School" /></label>
-          <label>Grade 12 GPA<input value={form.grade12_gpa} onChange={e => set("grade12_gpa", e.target.value)} placeholder="e.g. 2.5" /></label>
-        </div>
-        <label>Program applying for *
-          <select required value={form.program_applied} onChange={e => set("program_applied", e.target.value)}>
-            <option value="">Select a program</option>
-            {programs.map(p => <option key={p.id} value={p.title}>{p.title} ({p.award})</option>)}
-            {!programs.length && <option value="General enquiry">General enquiry</option>}
-          </select>
-        </label>
-        <label>Personal statement<textarea rows="5" value={form.personal_statement} onChange={e => set("personal_statement", e.target.value)} placeholder="Tell us about yourself, your goals and why you want to study at WCC. This helps the admissions team understand your motivation." /></label>
-        <div className="form-row">
-          <label>Guardian / parent name<input value={form.guardian_name} onChange={e => set("guardian_name", e.target.value)} placeholder="e.g. Mary Kila" /></label>
-          <label>Guardian phone<input value={form.guardian_phone} onChange={e => set("guardian_phone", e.target.value)} placeholder="e.g. +675 7XXX XXXX" /></label>
-        </div>
-        <label className="honeypot" aria-hidden="true">Website<input tabIndex="-1" autoComplete="off" value={form.website} onChange={e => set("website", e.target.value)} /></label>
-
-        {status.message && <p className={`form-notice ${status.type}`}>{status.message}</p>}
-        <button className="button" disabled={busy}>{busy ? "Submitting…" : "Submit application"}</button>
-        <p style={{ marginTop: 12, fontSize: 12, color: "var(--muted)" }}>By submitting this form, you confirm that the information provided is accurate. The WCC admissions team will review your application and contact you within 5–10 business days.</p>
-      </form>
-    </section>
 
     <section className="cta reveal-scale bg-gradient-anim" style={{ position: "relative", overflow: "hidden" }}>
       <div className="deco-ring float-anim" style={{ width: 180, height: 180, top: -30, right: -30, borderColor: "var(--yellow)" }} aria-hidden="true" />

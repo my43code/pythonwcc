@@ -51,10 +51,13 @@ CREATE TABLE IF NOT EXISTS news (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   title text NOT NULL,
   slug text NOT NULL UNIQUE,
+  author_name text DEFAULT '',
   excerpt text DEFAULT '',
   body text DEFAULT '',
   category text DEFAULT 'Announcement',
   image_url text,
+  image2_url text,
+  video_url text,
   published_at timestamptz,
   published boolean DEFAULT false,
   created_at timestamptz DEFAULT now()

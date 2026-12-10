@@ -3,9 +3,25 @@ import { api } from "../services/api";
 import { Link } from "../services/router";
 import useScrollReveal from "../hooks/useScrollReveal";
 
-const fallbackNews = [{ id: "welcome", title: "WCC and Philippine Christian University open new tertiary pathways", excerpt: "Students can access internationally aligned degree programs while studying in Port Moresby.", category: "Announcement", published_at: "2026-01-01T00:00:00Z" }];
+const fallbackNews = [{ id: "welcome", title: "WCC and Philippine Christian University open new tertiary pathways", excerpt: "Students can access internationally aligned degree programs while studying in Port Moresby.", category: "Announcement", author_name: "WCC Admin", published_at: "2026-01-01T00:00:00Z" }];
 
 function googleDate(value) { return value ? new Date(value).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "") : ""; }
+
+function embedUrl(url) {
+  if (!url) return null;
+  const yt = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/);
+  if (yt) return `https://www.youtube.com/embed/${yt[1]}`;
+  if (url.includes("facebook.com")) return url;
+  return url;
+}
+
+function VideoEmbed({ url }) {
+  const src = embedUrl(url);
+  if (!src) return null;
+  return <div className="news-video-embed reveal">
+    <iframe src={src} title="Video" allowFullScreen loading="lazy" />
+  </div>;
+}
 
 export default function NewsPage() {
   const [news, setNews] = useState(fallbackNews);
@@ -46,25 +62,40 @@ export default function NewsPage() {
         {featured.image_url && <div className="featured-article-image img-zoom"><img src={featured.image_url} alt="" /></div>}
         <div className="featured-article-body">
           <span className="home-news-tag">{featured.category || "Featured"}</span>
-          <time>{featured.published_at ? new Date(featured.published_at).toLocaleDateString("en-PG", { day: "numeric", month: "long", year: "numeric" }) : ""}</time>
+          <div className="news-meta">
+            {featured.author_name && <span className="news-author">By {featured.author_name}</span>}
+            <time>{featured.published_at ? new Date(featured.published_at).toLocaleDateString("en-PG", { day: "numeric", month: "long", year: "numeric" }) : ""}</time>
+          </div>
           <h2>{featured.title}</h2>
           <p>{featured.excerpt}</p>
+          {featured.body && <div className="news-body">{featured.body.split(/\n+/).filter(Boolean).map((p, i) => <p key={i}>{p}</p>)}</div>}
         </div>
       </div>
+      {/* Featured article media row: second image + video */}
+      {(featured.image2_url || featured.video_url) && <div className="featured-media-row reveal">
+        {featured.image2_url && <div className="featured-media-img img-zoom card-lift"><img src={featured.image2_url} alt="" /></div>}
+        {featured.video_url && <VideoEmbed url={featured.video_url} />}
+      </div>}
     </section>}
 
     {/* ── News grid ── */}
     {remaining.length > 0 && <section className="section">
       <div className="reveal-left" style={{ marginBottom: 30 }}><div className="section-line" /><p className="eyebrow">Latest News</p><h2>From the WCC community</h2></div>
       <div className="news-grid">
-        {remaining.map((item, index) => <article key={item.id} className="reveal card-lift img-zoom" style={{ transitionDelay: `${index * 0.1}s` }}>
-          {item.image_url && <img src={item.image_url} alt="" />}
-          <div>
-            <span>{item.category || "News"}</span>
-            <time>{item.published_at ? new Date(item.published_at).toLocaleDateString("en-PG", { day: "numeric", month: "long", year: "numeric" }) : "Draft date pending"}</time>
+        {remaining.map((item, index) => <article key={item.id} className="news-card reveal card-lift" style={{ transitionDelay: `${index * 0.1}s` }}>
+          {item.image_url && <div className="news-card-image img-zoom"><img src={item.image_url} alt="" /></div>}
+          {item.video_url && !item.image_url && <VideoEmbed url={item.video_url} />}
+          <div className="news-card-body">
+            <span className="home-news-tag">{item.category || "News"}</span>
+            <div className="news-meta">
+              {item.author_name && <span className="news-author">By {item.author_name}</span>}
+              <time>{item.published_at ? new Date(item.published_at).toLocaleDateString("en-PG", { day: "numeric", month: "long", year: "numeric" }) : "Draft date pending"}</time>
+            </div>
             <h3>{item.title}</h3>
             <p>{item.excerpt}</p>
           </div>
+          {/* Thumbnail row for second image */}
+          {item.image2_url && <div className="news-card-extra"><img className="news-thumb" src={item.image2_url} alt="" /></div>}
         </article>)}
       </div>
     </section>}
