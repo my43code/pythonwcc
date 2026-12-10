@@ -130,7 +130,7 @@ export default function NewsPage() {
       <p className="eyebrow">Stay connected</p>
       <h2>Follow WCC for the latest updates.</h2>
       <div className="actions">
-        <a className="button cream" href="https://www.facebook.com/share/g/1KCUh8WdS6/" target="_blank" rel="noreferrer">Follow on Facebook</a>
+        <a className="button cream" href="https://www.facebook.com/profile.php?id=61584011243467" target="_blank" rel="noreferrer">Follow on Facebook</a>
         <Link className="button outline-light" to="/contact">Subscribe to updates</Link>
       </div>
     </section>
