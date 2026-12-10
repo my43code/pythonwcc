@@ -123,3 +123,17 @@ class BannerPayload(ContentPayload):
     ends_at: datetime | None = None
     display_order: int = 0
     published: bool = True
+
+
+class PageSectionPayload(ContentPayload):
+    page_slug: str = Field(min_length=1, max_length=100)
+    section_type: str = Field(pattern=r"^(card|timeline|step|requirement|date|goal|feature|facility|cta)$")
+    title: str = ""
+    subtitle: str = ""
+    content: str = ""
+    image_url: str | None = None
+    icon: str = ""
+    link_url: str = ""
+    link_label: str = ""
+    display_order: int = 0
+    published: bool = True

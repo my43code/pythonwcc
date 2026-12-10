@@ -6,6 +6,7 @@ const cards = [
   ["programs", "Academic programs", "Publish awards, duration and entry requirements."],
   ["documents", "Documents & downloads", "Upload fee structures, application forms and policies."],
   ["pages", "Website pages", "Edit the Director’s Message and other page content."],
+  ["sections", "Page sections", "Manage cards, timelines, steps and CTAs on every page."],
   ["news", "News & announcements", "Keep the WCC community informed."],
   ["events", "Events", "Schedule campus activities and Google Calendar dates."],
   ["media", "Media library", "Organise website images and videos."],

@@ -11,6 +11,7 @@ from .routers import (
     events,
     media,
     news,
+    page_sections,
     pages,
     programs,
     settings,
@@ -34,9 +35,9 @@ app.add_middleware(
 for router in (
     auth.router, contact.router, staff.router, programs.router,
     news.router, events.router, media.router, pages.router,
-    settings.router, slides.router, documents.router,
-    testimonials.router, banners.router, applications.router,
-    uploads.router,
+    page_sections.router, settings.router, slides.router,
+    documents.router, testimonials.router, banners.router,
+    applications.router, uploads.router,
 ):
     app.include_router(router, prefix=configuration.api_prefix)
 

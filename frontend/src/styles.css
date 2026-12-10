@@ -1212,6 +1212,8 @@ input:focus,textarea:focus,select:focus { outline:2px solid var(--yellow); borde
 }
 .why-card h3 { font-size: 18px; margin-bottom: 10px; }
 .why-card p { color: var(--muted); font-size: 14px; line-height: 1.65; margin: 0; }
+.why-card-image { margin: -32px -32px 18px; height: 180px; overflow: hidden; }
+.why-card-image img { width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 900px) {
   .why-grid { grid-template-columns: 1fr 1fr; }
 }
@@ -1668,6 +1670,8 @@ input:focus,textarea:focus,select:focus { outline:2px solid var(--yellow); borde
 }
 .timeline-content h3 { font-size: 18px; margin-bottom: 8px; }
 .timeline-content p { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0; }
+.timeline-image { margin: -24px -28px 16px -24px; height: 160px; overflow: hidden; }
+.timeline-image img { width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 768px) {
   .timeline { padding-left: 50px; }
   .timeline::before { left: 18px; }

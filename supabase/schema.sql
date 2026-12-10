@@ -182,6 +182,23 @@ CREATE TABLE IF NOT EXISTS banners (
   created_at timestamptz DEFAULT now()
 );
 
+-- ── Page sections (dynamic content blocks per page) ──────────
+CREATE TABLE IF NOT EXISTS page_sections (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  page_slug text NOT NULL,
+  section_type text NOT NULL CHECK (section_type IN ('card','timeline','step','requirement','date','goal','feature','facility','cta')),
+  title text DEFAULT '',
+  subtitle text DEFAULT '',
+  content text DEFAULT '',
+  image_url text,
+  icon text DEFAULT '',
+  link_url text DEFAULT '',
+  link_label text DEFAULT '',
+  display_order int DEFAULT 0,
+  published boolean DEFAULT true,
+  created_at timestamptz DEFAULT now()
+);
+
 -- ── Student applications ──────────────────────────────────────
 CREATE TABLE IF NOT EXISTS applications (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),

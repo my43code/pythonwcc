@@ -11,22 +11,22 @@ const fallbackSlides = [
   { id: "f4", image_url: "/images/slides/learning-environment.png", eyebrow: "Connected learning", heading: "Local study with international opportunity.", description: "Diploma and bachelor pathways designed for your next chapter.", button_text: "Explore programs", button_url: "/programs", button2_text: "Admissions information", button2_url: "/admissions" },
 ];
 
-const whyCards = [
-  { icon: "🎓", title: "Internationally Recognised Degrees", text: "Study programs delivered through Philippine Christian University — your qualification is recognised beyond Papua New Guinea." },
-  { icon: "✝️", title: "Christ-Centred Values", text: "Every program is grounded in faith, integrity and service. We develop the whole person, not just the professional." },
-  { icon: "💰", title: "Affordable Tuition", text: "Transparent, structured fees designed for PNG families. Flexible payment options and no hidden costs." },
-  { icon: "🏛️", title: "Modern Campus Facilities", text: "Purpose-built classrooms, a conference centre, computer labs and student spaces in the heart of Waigani." },
-  { icon: "👨‍🏫", title: "Experienced Faculty", text: "Learn from qualified lecturers with real-world experience across education, business, theology and technology." },
-  { icon: "🤝", title: "Industry Partnerships", text: "We connect students with churches, businesses and organisations for practical learning and future employment." },
+const defaultWhyCards = [
+  { icon: "🎓", title: "Internationally Recognised Degrees", content: "Study programs delivered through Philippine Christian University — your qualification is recognised beyond Papua New Guinea." },
+  { icon: "✝️", title: "Christ-Centred Values", content: "Every program is grounded in faith, integrity and service. We develop the whole person, not just the professional." },
+  { icon: "💰", title: "Affordable Tuition", content: "Transparent, structured fees designed for PNG families. Flexible payment options and no hidden costs." },
+  { icon: "🏛️", title: "Modern Campus Facilities", content: "Purpose-built classrooms, a conference centre, computer labs and student spaces in the heart of Waigani." },
+  { icon: "👨‍🏫", title: "Experienced Faculty", content: "Learn from qualified lecturers with real-world experience across education, business, theology and technology." },
+  { icon: "🤝", title: "Industry Partnerships", content: "We connect students with churches, businesses and organisations for practical learning and future employment." },
 ];
 
-const faqItems = [
-  { q: "What programs does WCC offer?", a: "WCC offers diploma and bachelor degree programs in areas including Education, Business Management, Information Technology, Theology and Community Development — all delivered through our partnership with Philippine Christian University (PCU)." },
-  { q: "How do I apply?", a: "You can apply online through our website or download a paper application form. You'll need your Grade 12 results, a personal statement and guardian details. Visit the Apply page for the full process." },
-  { q: "What are the entry requirements?", a: "Applicants must have completed Grade 12 (or equivalent) with a minimum GPA that varies by program. Mature-age entry is available for students who have been out of school for two or more years." },
-  { q: "Is WCC accredited?", a: "WCC's programs are delivered through Philippine Christian University (PCU), which is internationally recognised. Our programs are undergoing accreditation with Papua New Guinea's Department of Higher Education, Research, Science and Technology (DHERST)." },
-  { q: "What are the fees and payment options?", a: "Fees vary by program and are structured per semester. We offer instalment plans so families can spread the cost. Visit the Fee Structure page for a full breakdown by program." },
-  { q: "Where is WCC located?", a: "Waigani Christian College is located in Waigani, Port Moresby, National Capital District, Papua New Guinea. We are accessible by public transport and have on-campus parking." },
+const defaultFaqItems = [
+  { title: "What programs does WCC offer?", content: "WCC offers diploma and bachelor degree programs in areas including Education, Business Management, Information Technology, Theology and Community Development — all delivered through our partnership with Philippine Christian University (PCU)." },
+  { title: "How do I apply?", content: "You can apply online through our website or download a paper application form. You'll need your Grade 12 results, a personal statement and guardian details. Visit the Apply page for the full process." },
+  { title: "What are the entry requirements?", content: "Applicants must have completed Grade 12 (or equivalent) with a minimum GPA that varies by program. Mature-age entry is available for students who have been out of school for two or more years." },
+  { title: "Is WCC accredited?", content: "WCC's programs are delivered through Philippine Christian University (PCU), which is internationally recognised. Our programs are undergoing accreditation with Papua New Guinea's Department of Higher Education, Research, Science and Technology (DHERST)." },
+  { title: "What are the fees and payment options?", content: "Fees vary by program and are structured per semester. We offer instalment plans so families can spread the cost. Visit the Fee Structure page for a full breakdown by program." },
+  { title: "Where is WCC located?", content: "Waigani Christian College is located in Waigani, Port Moresby, National Capital District, Papua New Guinea. We are accessible by public transport and have on-campus parking." },
 ];
 
 export default function HomePage() {
@@ -40,6 +40,8 @@ export default function HomePage() {
   const [banners, setBanners] = useState([]);
   const [gallery, setGallery] = useState([]);
   const [staff, setStaff] = useState([]);
+  const [whyCards, setWhyCards] = useState(defaultWhyCards);
+  const [faqItems, setFaqItems] = useState(defaultFaqItems);
   const [heroTextVisible, setHeroTextVisible] = useState(false);
   const [openFaq, setOpenFaq] = useState(null);
   const revealRef = useScrollReveal({ contentKey: `${programs.length}-${slides.length}-${testimonials.length}-${staff.length}` });
@@ -61,6 +63,12 @@ export default function HomePage() {
     api("/banners").then(data => setBanners(data.filter(b => b.placement === "homepage" || b.placement === "all"))).catch(() => {});
     api("/media?limit=8").then(data => setGallery(data.filter(m => m.media_type === "image").slice(0, 8))).catch(() => {});
     api("/staff").then(data => setStaff(data.slice(0, 4))).catch(() => {});
+    api("/page-sections?page_slug=home").then(sections => {
+      const cards = sections.filter(s => s.section_type === "card");
+      const faqs = sections.filter(s => s.section_type === "feature");
+      if (cards.length) setWhyCards(cards);
+      if (faqs.length) setFaqItems(faqs);
+    }).catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -122,10 +130,11 @@ export default function HomePage() {
         <p className="section-copy reveal-right">We combine the credibility of an international university partnership with the heart of a Christ-centred learning community. Your education here equips you for a career and a calling.</p>
       </div>
       <div className="why-grid">
-        {whyCards.map((card, index) => <article key={card.title} className="why-card reveal card-lift card-shine" style={{ transitionDelay: `${index * 0.1}s` }}>
-          <span className="why-icon">{card.icon}</span>
+        {whyCards.map((card, index) => <article key={card.id || card.title} className="why-card reveal card-lift card-shine" style={{ transitionDelay: `${index * 0.1}s` }}>
+          {card.icon && <span className="why-icon">{card.icon}</span>}
+          {card.image_url && <div className="why-card-image img-zoom"><img src={card.image_url} alt={card.title} /></div>}
           <h3>{card.title}</h3>
-          <p>{card.text}</p>
+          <p>{card.content}</p>
         </article>)}
       </div>
     </section>
@@ -270,12 +279,12 @@ export default function HomePage() {
         <p className="section-copy reveal-right">Find answers to the most common questions about studying at WCC. For anything else, our admissions team is happy to help.</p>
       </div>
       <div className="faq-list">
-        {faqItems.map((item, index) => <div key={index} className={`faq-item reveal${openFaq === index ? " faq-open" : ""}`} style={{ transitionDelay: `${index * 0.08}s` }}>
+        {faqItems.map((item, index) => <div key={item.id || index} className={`faq-item reveal${openFaq === index ? " faq-open" : ""}`} style={{ transitionDelay: `${index * 0.08}s` }}>
           <button type="button" className="faq-question" onClick={() => setOpenFaq(openFaq === index ? null : index)} aria-expanded={openFaq === index}>
-            <span>{item.q}</span>
+            <span>{item.title}</span>
             <span className="faq-toggle" aria-hidden="true">{openFaq === index ? "−" : "+"}</span>
           </button>
-          <div className="faq-answer"><p>{item.a}</p></div>
+          <div className="faq-answer"><p>{item.content}</p></div>
         </div>)}
       </div>
       <div className="section-cta-row reveal"><Link className="button ghost" to="/contact">Still have questions? Contact us →</Link></div>

@@ -12,6 +12,7 @@ const config = {
   documents: { title: "Documents & downloads", fields: [["title", "Document title"], ["slug", "URL slug"], ["category", "Category (fees / application / prospectus / policy / general)"], ["description", "Description", "textarea"], ["file_path", "File path (auto-filled on upload)"], ["file_type", "File type"], ["display_order", "Display order", "number"]] },
   testimonials: { title: "Testimonials", fields: [["name", "Person name"], ["role", "Role (e.g. Student, Diploma in IT)"], ["quote", "Quote text", "textarea"], ["photo_url", "Photo", "image"], ["display_order", "Display order", "number"]] },
   banners: { title: "Banners & posters", fields: [["title", "Banner title"], ["image_url", "Banner image", "image"], ["link_url", "Link URL (optional)"], ["placement", "Placement (homepage / sidebar / popup / all)"], ["starts_at", "Visible from", "datetime-local"], ["ends_at", "Visible until", "datetime-local"], ["display_order", "Display order", "number"]] },
+  sections: { title: "Page sections", fields: [["page_slug", "Page", "select", ["home", "overview", "vision-mission", "history", "director-message", "admissions", "e-learning", "facilities", "alumni"]], ["section_type", "Section type", "select", ["card", "timeline", "step", "requirement", "date", "goal", "feature", "facility", "cta"]], ["title", "Title"], ["subtitle", "Subtitle / Year / Eyebrow"], ["content", "Content / Description", "textarea"], ["image_url", "Image", "image"], ["icon", "Icon (emoji or step number)"], ["link_url", "Link URL"], ["link_label", "Link label"], ["display_order", "Display order", "number"]] },
 };
 
 function ImageUploadButton({ onUploaded, disabled }) {
@@ -77,8 +78,10 @@ export default function ResourcePage({ resource }) {
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
 
+  const apiPath = resource === "sections" ? "/page-sections" : `/${resource}`;
+
   async function load() {
-    try { setItems(await api(`/${resource}/admin`)); setError(""); }
+    try { setItems(await api(`${apiPath}/admin`)); setError(""); }
     catch (err) { setError(err.message); }
   }
 
@@ -96,14 +99,17 @@ export default function ResourcePage({ resource }) {
     event.preventDefault();
     setError("");
     const payload = Object.fromEntries(Object.entries(form).filter(([key]) => !["id", "created_at", "updated_at"].includes(key)));
-    for (const key of ["email", "phone", "photo_url", "image_url", "thumbnail_url", "venue", "registration_url", "ends_at", "published_at", "linkedin_url", "starts_at", "link_url", "file_path", "documents_url"]) {
+    const nullableFields = resource === "sections"
+      ? ["image_url"]
+      : ["email", "phone", "photo_url", "image_url", "thumbnail_url", "venue", "registration_url", "ends_at", "published_at", "linkedin_url", "starts_at", "link_url", "file_path", "documents_url"];
+    for (const key of nullableFields) {
       if (payload[key] === "") payload[key] = null;
     }
     if (resource === "programs") {
       payload.entry_requirements = payload.entry_requirements.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
       payload.featured = Boolean(payload.featured);
     }
-    if (["staff", "media", "slides", "documents", "testimonials", "banners"].includes(resource)) {
+    if (["staff", "media", "slides", "documents", "testimonials", "banners", "sections"].includes(resource)) {
       payload.display_order = Number(payload.display_order || 0);
     }
     if (resource === "documents") {
@@ -117,7 +123,7 @@ export default function ResourcePage({ resource }) {
         upload.append("file", attachment);
         payload.requirements_file = (await api("/programs/requirements/upload", { method: "POST", body: upload })).path;
       }
-      await api(`/${resource}${editing.id ? `/${editing.id}` : ""}`, { method: editing.id ? "PUT" : "POST", body: JSON.stringify(payload) });
+      await api(`${apiPath}${editing.id ? `/${editing.id}` : ""}`, { method: editing.id ? "PUT" : "POST", body: JSON.stringify(payload) });
       setEditing(null);
       setForm(empty);
       await load();
@@ -130,7 +136,7 @@ export default function ResourcePage({ resource }) {
 
   async function remove(item) {
     if (!window.confirm(`Delete "${item.title || item.name || item.heading}"? This cannot be undone.`)) return;
-    await api(`/${resource}/${item.id}`, { method: "DELETE" });
+    await api(`${apiPath}/${item.id}`, { method: "DELETE" });
     load();
   }
 
@@ -162,7 +168,7 @@ export default function ResourcePage({ resource }) {
           <button type="button" disabled={saving} onClick={() => setEditing(null)}>×</button>
         </div>
 
-        {details.fields.map(([key, label, type = "text"]) => <label key={key}>
+        {details.fields.map(([key, label, type = "text", options]) => <label key={key}>
           {label}
           {type === "textarea"
             ? <textarea rows="4" value={form[key] || ""} onChange={e => setForm({ ...form, [key]: e.target.value })} />
@@ -172,12 +178,17 @@ export default function ResourcePage({ resource }) {
                   <ImageUploadButton disabled={saving} onUploaded={url => setForm(prev => ({ ...prev, [key]: url }))} />
                   {form[key] && <img className="upload-preview" src={form[key]} alt="Preview" />}
                 </div>
-              : <input
-                  type={type}
-                  required={["name", "title", "slug", "award", "duration", "url", "media_type", "starts_at", "heading", "quote", "image_url"].includes(key) && resource !== "slides"}
-                  value={form[key] || ""}
-                  onChange={e => setForm({ ...form, [key]: e.target.value })}
-                />
+              : type === "select" && options
+                ? <select value={form[key] || ""} onChange={e => setForm({ ...form, [key]: e.target.value })}>
+                    <option value="">Select…</option>
+                    {options.map(opt => <option key={opt} value={opt}>{opt}</option>)}
+                  </select>
+                : <input
+                    type={type}
+                    required={["name", "title", "slug", "award", "duration", "url", "media_type", "starts_at", "heading", "quote", "image_url"].includes(key) && resource !== "slides" && resource !== "sections"}
+                    value={form[key] || ""}
+                    onChange={e => setForm({ ...form, [key]: e.target.value })}
+                  />
           }
         </label>)}
 
