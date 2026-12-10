@@ -93,20 +93,22 @@ export default function SiteLayout({ children }) {
 
   return <div className="site-shell">
     <a className="skip-link" href="#main-content">Skip to main content</a>
-    <div className="utility-bar"><span>Matthew 6:33 · Seek first the kingdom of God</span><div><a href="tel:+6753424899">+675 342 4899</a><Link to="/admissions">Admissions</Link><Link to="/admin/login">Staff login</Link></div></div>
-    <header className={`site-header${scrolled ? " scrolled" : ""}`}>
-      <Link className="brand" to="/"><img className="brand-logo" src="/images/wcc-logo.png" alt="Waigani Christian College crest" /><span>Waigani Christian College<small>Tertiary Education</small><em className="brand-verse">"But seek ye first the kingdom of God, and His righteousness; and all these things shall be added unto you." — Matthew 6:33</em></span></Link>
-      <button className="mobile-menu-button" type="button" aria-label="Toggle navigation" aria-expanded={mobileOpen} onClick={() => setMobileOpen(value => !value)}><span /><span /><span /></button>
-      <nav className={mobileOpen ? "open" : ""} aria-label="Main navigation" onClickCapture={event => { if (event.target.closest("a")) closeNavigation(); }}>
-        <NavLink to="/" end>Home</NavLink>
-        {menus.map(menu => <div className={`nav-group ${openMenu === menu.label ? "open" : ""}`} key={menu.label} onMouseEnter={() => setOpenMenu(menu.label)} onMouseLeave={() => setOpenMenu(null)}>
-          <button type="button" aria-expanded={openMenu === menu.label} onClick={() => setOpenMenu(current => current === menu.label ? null : menu.label)}>{menu.label}<span aria-hidden="true">{"⌄"}</span></button>
-          <div className="dropdown-menu"><div><p>{menu.label}</p><Link className="dropdown-feature" to={menu.path}>Explore {menu.label}<span>{"→"}</span></Link></div><div>{menu.items.map(([label, path]) => <NavLink key={path} to={path}>{label}<span>{"→"}</span></NavLink>)}</div></div>
-        </div>)}
-        <NavLink to="/contact">Contact Us</NavLink>
-      </nav>
-      <div className="header-actions"><button className="search-button" type="button" aria-label="Search WCC website" aria-expanded={searchOpen} onClick={() => setSearchOpen(value => !value)}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg><span>Search</span></button><Link className="button small" to="/admissions">Apply Now</Link></div>
-    </header>
+    <div className="header-wrap">
+      <div className="utility-bar"><span>Matthew 6:33 · Seek first the kingdom of God</span><div><a href="tel:+6753424899">+675 342 4899</a><Link to="/admissions">Admissions</Link><Link to="/admin/login">Staff login</Link></div></div>
+      <header className={`site-header${scrolled ? " scrolled" : ""}`}>
+        <Link className="brand" to="/"><img className="brand-logo" src="/images/wcc-logo.png" alt="Waigani Christian College crest" /><span>Waigani Christian College<small>Tertiary Education</small></span></Link>
+        <nav className={mobileOpen ? "open" : ""} aria-label="Main navigation" onClickCapture={event => { if (event.target.closest("a")) closeNavigation(); }}>
+          <NavLink to="/" end>Home</NavLink>
+          {menus.map(menu => <div className={`nav-group ${openMenu === menu.label ? "open" : ""}`} key={menu.label} onMouseEnter={() => setOpenMenu(menu.label)} onMouseLeave={() => setOpenMenu(null)}>
+            <button type="button" aria-expanded={openMenu === menu.label} onClick={() => setOpenMenu(current => current === menu.label ? null : menu.label)}>{menu.label}<span aria-hidden="true">{"⌄"}</span></button>
+            <div className="dropdown-menu"><div><p>{menu.label}</p><Link className="dropdown-feature" to={menu.path}>Explore {menu.label}<span>{"→"}</span></Link></div><div>{menu.items.map(([label, path]) => <NavLink key={path} to={path}>{label}<span>{"→"}</span></NavLink>)}</div></div>
+          </div>)}
+          <NavLink to="/contact">Contact Us</NavLink>
+        </nav>
+        <div className="header-actions"><button className="search-button" type="button" aria-label="Search WCC website" aria-expanded={searchOpen} onClick={() => setSearchOpen(value => !value)}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg><span>Search</span></button><Link className="button small" to="/apply">Apply Now</Link></div>
+        <button className="mobile-menu-button" type="button" aria-label="Toggle navigation" aria-expanded={mobileOpen} onClick={() => setMobileOpen(value => !value)}><span /><span /><span /></button>
+      </header>
+    </div>
     {searchOpen && <section className="site-search" role="search"><div className="search-inner"><div className="search-title"><p className="eyebrow">Search WCC</p><h2>What can we help you find?</h2></div><label><span className="sr-only">Search pages</span><input ref={searchInput} type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search programs, admissions, facilities and more" /></label><button className="search-close" type="button" aria-label="Close search" onClick={() => setSearchOpen(false)}>{"×"}</button><div className="search-results">{results.length ? results.map(([title, path]) => <Link key={path} to={path} onClick={() => setSearchOpen(false)}>{title}<span>{"→"}</span></Link>) : <p>No matching pages. Try "programs" or "admissions".</p>}</div></div></section>}
     <NewsTicker />
     <main id="main-content" key={path} className="page-transition">{children}</main>
