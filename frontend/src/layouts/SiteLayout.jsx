@@ -128,6 +128,7 @@ export default function SiteLayout({ children }) {
           <Link to="/admin/login" className="admin-login-link">{"🔒"} Admin</Link>
         </div>
       </div>
+      <div className="footer-dev">Developed by Manu Maso</div>
     </footer>
   </div>;
 }
