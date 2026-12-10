@@ -108,7 +108,7 @@ export default function HomePage() {
 
     {/* ── Trust strip ── */}
     <section className="trust-strip reveal-scale">
-      <span>In partnership with</span><strong>Philippine Christian University</strong>
+      <span><span className="pulse-dot" />In partnership with</span><strong>Philippine Christian University</strong>
       <span className="trust-divider" aria-hidden="true">|</span>
       <span>Programs undergoing DHERST accreditation</span>
       <span className="trust-divider" aria-hidden="true">|</span>
@@ -116,7 +116,7 @@ export default function HomePage() {
     </section>
 
     {/* ── Animated stats ── */}
-    <section className="stats-row" aria-label="WCC at a glance">
+    <section className="stats-row watermark particles" data-watermark="2027" aria-label="WCC at a glance">
       <div className="stat-item reveal" ref={programCountRef}><span className="stat-number">{programCount}+</span><span className="stat-label">Programs offered</span></div>
       <div className="stat-item reveal" style={{ transitionDelay: "0.15s" }} ref={staffCountRef}><span className="stat-number">{staffCount}+</span><span className="stat-label">Faculty & staff</span></div>
       <div className="stat-item reveal" style={{ transitionDelay: "0.3s" }}><span className="stat-number">2027</span><span className="stat-label">Now enrolling</span></div>
@@ -124,9 +124,9 @@ export default function HomePage() {
     </section>
 
     {/* ── Why choose WCC ── */}
-    <section className="section why-section">
+    <section className="section why-section watermark parallax-bg" data-watermark="Excellence">
       <div className="split">
-        <div className="reveal-left"><div className="section-line" /><p className="eyebrow">Why Choose WCC</p><h2>A tertiary experience built for Papua New Guinea</h2></div>
+        <div className="reveal-left"><div className="section-line-gradient" /><p className="eyebrow">Why Choose WCC</p><h2>A tertiary experience built for Papua New Guinea</h2></div>
         <p className="section-copy reveal-right">We combine the credibility of an international university partnership with the heart of a Christ-centred learning community. Your education here equips you for a career and a calling.</p>
       </div>
       <div className="why-grid">
@@ -140,12 +140,13 @@ export default function HomePage() {
     </section>
 
     {/* ── Programs section ── */}
+    <div className="section-separator" aria-hidden="true" />
     <section className="section split">
-      <div className="reveal-left"><div className="section-line" /><p className="eyebrow">Study at WCC</p><h2>Programs shaped for Papua New Guinea</h2></div>
+      <div className="reveal-left"><div className="section-line-gradient" /><p className="eyebrow">Study at WCC</p><h2>Programs shaped for Papua New Guinea</h2></div>
       <p className="section-copy reveal-right">Build practical skills, strong character and the confidence to serve your community. Our programs connect learning with real experience.</p>
     </section>
     <section className="program-grid reveal">
-      {programs.slice(0, 6).map((program, index) => <article key={program.id || program.title} className="reveal card-lift card-shine" style={{ transitionDelay: `${index * 0.12}s` }}>
+      {programs.slice(0, 6).map((program, index) => <article key={program.id || program.title} className="reveal card-lift card-shine tilt-hover" style={{ transitionDelay: `${index * 0.12}s` }}>
         <span>0{index + 1} · {program.award}</span>
         <h3>{program.title}</h3>
         <p>{program.duration}{program.fees ? ` · ${program.fees}` : ""}</p>
@@ -167,8 +168,8 @@ export default function HomePage() {
     </section>}
 
     {/* ── Testimonials ── */}
-    {testimonials.length > 0 && <section className="section testimonials-section">
-      <div className="reveal-left"><div className="section-line" /><p className="eyebrow">Student voices</p><h2>What our community says</h2></div>
+    {testimonials.length > 0 && <section className="section testimonials-section watermark" data-watermark="Voices">
+      <div className="reveal-left"><div className="section-line-gradient" /><p className="eyebrow">Student voices</p><h2>What our community says</h2></div>
       <div className="testimonials-grid">
         {testimonials.map((t, index) => <article key={t.id} className="testimonial-card reveal card-lift" style={{ transitionDelay: `${index * 0.12}s` }}>
           <blockquote>"{t.quote}"</blockquote>
@@ -181,9 +182,10 @@ export default function HomePage() {
     </section>}
 
     {/* ── Leadership preview ── */}
-    {staff.length > 0 && <section className="section staff-preview-section">
+    <div className="section-separator" aria-hidden="true" />
+    {staff.length > 0 && <section className="section staff-preview-section parallax-bg">
       <div className="split">
-        <div className="reveal-left"><div className="section-line" /><p className="eyebrow">Our People</p><h2>Meet the team leading WCC</h2></div>
+        <div className="reveal-left"><div className="section-line-gradient" /><p className="eyebrow">Our People</p><h2>Meet the team leading WCC</h2></div>
         <p className="section-copy reveal-right">Our leadership team brings together experienced educators, administrators and church leaders dedicated to building the next generation of Papua New Guinea's professionals.</p>
       </div>
       <div className="staff-preview-grid">
@@ -222,8 +224,8 @@ export default function HomePage() {
     </section>
 
     {/* ── Campus gallery ── */}
-    {gallery.length > 0 && <section className="section campus-gallery-section">
-      <div className="reveal-left"><div className="section-line" /><p className="eyebrow">Campus life</p><h2>See what life at WCC looks like</h2></div>
+    {gallery.length > 0 && <section className="section campus-gallery-section watermark" data-watermark="Campus">
+      <div className="reveal-left"><div className="section-line-gradient" /><p className="eyebrow">Campus life</p><h2>See what life at WCC looks like</h2></div>
       <div className="campus-gallery-grid campus-gallery-grid-8">
         {gallery.map((item, index) => <div key={item.id} className={`campus-gallery-item reveal-scale img-zoom${index === 0 ? " campus-gallery-featured" : ""}`} style={{ transitionDelay: `${index * 0.08}s` }}>
           <img src={item.url} alt={item.alt_text || item.title} loading="lazy" />
@@ -234,9 +236,10 @@ export default function HomePage() {
     </section>}
 
     {/* ── News + Events side by side ── */}
-    <section className="home-news-events-section">
+    <div className="section-separator" aria-hidden="true" />
+    <section className="home-news-events-section particles">
       {news.length > 0 && <div className="home-news-col">
-        <div className="reveal-left"><div className="section-line" /><p className="eyebrow">News & Updates</p><h2>Latest from the WCC community</h2></div>
+        <div className="reveal-left"><div className="section-line-gradient" /><p className="eyebrow">News & Updates</p><h2>Latest from the WCC community</h2></div>
         <div className="home-news-stack">
           {news.map((item, index) => <article key={item.id} className="home-news-card-hz reveal card-lift" style={{ transitionDelay: `${index * 0.12}s` }}>
             {item.image_url && <img src={item.image_url} alt="" loading="lazy" />}
@@ -267,15 +270,15 @@ export default function HomePage() {
         <Link className="button ghost" to="/news" style={{ marginTop: 20 }}>View all events →</Link>
       </div>}
       {!news.length && !events.length && <div className="home-news-col">
-        <div className="reveal-left"><div className="section-line" /><p className="eyebrow">News & Updates</p><h2>Latest from the WCC community</h2></div>
+        <div className="reveal-left"><div className="section-line-gradient" /><p className="eyebrow">News & Updates</p><h2>Latest from the WCC community</h2></div>
         <div className="public-empty compact"><p>News and events published from the admin dashboard will appear here.</p></div>
       </div>}
     </section>
 
     {/* ── FAQ accordion ── */}
-    <section className="section faq-section">
+    <section className="section faq-section watermark parallax-bg" data-watermark="FAQ">
       <div className="split">
-        <div className="reveal-left"><div className="section-line" /><p className="eyebrow">Frequently Asked Questions</p><h2>Everything you need to know</h2></div>
+        <div className="reveal-left"><div className="section-line-gradient" /><p className="eyebrow">Frequently Asked Questions</p><h2>Everything you need to know</h2></div>
         <p className="section-copy reveal-right">Find answers to the most common questions about studying at WCC. For anything else, our admissions team is happy to help.</p>
       </div>
       <div className="faq-list">

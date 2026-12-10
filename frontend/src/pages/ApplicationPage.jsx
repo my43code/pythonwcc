@@ -48,7 +48,7 @@ export default function ApplicationPage() {
 
   return <div className="informational-page" ref={revealRef}>
     <section className="info-hero">
-      <div className="section-line reveal" />
+      <div className="section-line-gradient reveal" />
       <p className="eyebrow reveal-left">Admissions</p>
       <h1 className="reveal-left" style={{ transitionDelay: "0.1s" }}>Apply to Waigani Christian College.</h1>
       <p className="lead narrow reveal-left" style={{ transitionDelay: "0.2s" }}>
@@ -61,8 +61,8 @@ export default function ApplicationPage() {
     </section>
 
     {/* ── Steps ── */}
-    <section className="section">
-      <div className="reveal-left" style={{ marginBottom: 30 }}><div className="section-line" /><p className="eyebrow">How to Apply</p><h2>Four simple steps</h2></div>
+    <section className="section watermark" data-watermark="Apply">
+      <div className="reveal-left" style={{ marginBottom: 30 }}><div className="section-line-gradient" /><p className="eyebrow">How to Apply</p><h2>Four simple steps</h2></div>
       <div className="steps-grid reveal">
         <article className="step-card card-lift"><span className="step-num">01</span><h3>Choose your program</h3><p>Browse our diploma and bachelor programs and check the entry requirements for your chosen field.</p></article>
         <article className="step-card card-lift" style={{ transitionDelay: "0.1s" }}><span className="step-num">02</span><h3>Download the form</h3><p>Download the application form from the documents section below and fill it in completely.</p></article>
@@ -85,8 +85,8 @@ export default function ApplicationPage() {
     </section>
 
     {/* ── Required documents ── */}
-    <section className="section">
-      <div className="reveal-left" style={{ marginBottom: 30 }}><div className="section-line" /><p className="eyebrow">Required Documents</p><h2>What to include in your email</h2></div>
+    <section className="section parallax-bg">
+      <div className="reveal-left" style={{ marginBottom: 30 }}><div className="section-line-gradient" /><p className="eyebrow">Required Documents</p><h2>What to include in your email</h2></div>
       <div className="why-grid">
         {requiredDocs.map((doc, index) => <article key={index} className="why-card reveal card-lift card-shine" style={{ transitionDelay: `${index * 0.08}s` }}>
           <span className="why-icon">{doc.icon}</span>
@@ -97,8 +97,8 @@ export default function ApplicationPage() {
     </section>
 
     {/* ── Admissions timeline ── */}
-    <section className="section">
-      <div className="reveal-left" style={{ marginBottom: 30 }}><div className="section-line" /><p className="eyebrow">Key Dates</p><h2>2027 admissions timeline</h2></div>
+    <section className="section particles">
+      <div className="reveal-left" style={{ marginBottom: 30 }}><div className="section-line-gradient" /><p className="eyebrow">Key Dates</p><h2>2027 admissions timeline</h2></div>
       <div className="admissions-timeline reveal">
         {timeline.map((item, index) => <div key={item.label} className={`at-item${item.status === "complete" ? " at-complete" : item.status === "active" ? " at-active" : ""}`} style={{ transitionDelay: `${index * 0.08}s` }}>
           <div className="at-dot" />
@@ -111,9 +111,9 @@ export default function ApplicationPage() {
     </section>
 
     {/* ── Eligibility ── */}
-    <section className="section">
+    <section className="section watermark" data-watermark="Eligibility">
       <div className="split">
-        <div className="reveal-left"><div className="section-line" /><p className="eyebrow">Eligibility</p><h2>Who can apply?</h2></div>
+        <div className="reveal-left"><div className="section-line-gradient" /><p className="eyebrow">Eligibility</p><h2>Who can apply?</h2></div>
         <div className="reveal-right">
           <ul className="check-list">
             {eligibility.map((item, index) => <li key={index}>{item}</li>)}
@@ -124,8 +124,9 @@ export default function ApplicationPage() {
     </section>
 
     {/* ── Available programs ── */}
+    <div className="section-separator" aria-hidden="true" />
     {programs.length > 0 && <section className="section">
-      <div className="reveal-left" style={{ marginBottom: 30 }}><div className="section-line" /><p className="eyebrow">Programs</p><h2>Choose the program for your future</h2></div>
+      <div className="reveal-left" style={{ marginBottom: 30 }}><div className="section-line-gradient" /><p className="eyebrow">Programs</p><h2>Choose the program for your future</h2></div>
       <div className="why-grid">
         {programs.map((prog, index) => <article key={prog.id} className="why-card reveal card-lift card-shine" style={{ transitionDelay: `${index * 0.1}s` }}>
           <h3>{prog.title}</h3>

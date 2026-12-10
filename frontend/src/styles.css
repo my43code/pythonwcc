@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Franklin:ital,wght@0,700;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Franklin:ital,wght@0,700;1,700&family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@300;400;500;600&display=swap');
 
 :root { --navy:#171310; --green:#cf1119; --lime:#f6b916; --cream:#fff7e2; --ink:#1c1815; --muted:#766d66; --line:#e8dfd6; --white:#fff; --safe-left:env(safe-area-inset-left,0px); --safe-right:env(safe-area-inset-right,0px); --safe-bottom:env(safe-area-inset-bottom,0px); font-family:"DM Sans",sans-serif; color:var(--ink); background:#fff; -webkit-text-size-adjust:100%; }
 * { box-sizing:border-box; }
@@ -2135,4 +2135,411 @@ input:focus,textarea:focus,select:focus { outline:2px solid var(--yellow); borde
 .email-apply-address:hover { color: var(--dark); }
 @media (max-width: 520px) {
   .email-apply-box { padding: 32px 20px; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DYNAMIC EFFECTS SYSTEM — Fonts, animations, watermarks, FX
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Typography: Playfair Display for display headings ── */
+.info-hero h1,
+.home-slide-content h1,
+.cta h2,
+.faq-section h2,
+.why-section h2,
+.director-info h2,
+.featured-article-body h2,
+.campus-gallery-section h2,
+.staff-preview-section h2 {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+/* Inter for meta text, descriptions, body copy */
+.eyebrow,
+.lead,
+.news-meta,
+.stat-label,
+.step-card p,
+.why-card p,
+.section-copy,
+.profile-bio,
+.director-bio,
+.news-card-body p,
+.home-news-card-body p,
+.testimonial-card blockquote,
+.cta-subtitle {
+  font-family: "Inter", sans-serif;
+}
+
+/* ── Watermark / Background Text ── */
+.watermark { position: relative; overflow: hidden; }
+.watermark::before {
+  content: attr(data-watermark);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(80px, 15vw, 200px);
+  font-weight: 700;
+  font-style: italic;
+  color: rgba(207, 17, 25, 0.035);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 0;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  user-select: none;
+}
+.watermark > * { position: relative; z-index: 1; }
+@media (max-width: 768px) {
+  .watermark::before { font-size: clamp(50px, 12vw, 100px); }
+}
+
+/* ── Text gradient effect ── */
+.text-gradient {
+  background: linear-gradient(135deg, var(--red) 0%, #e84444 50%, #f6b916 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── Blur-in entrance ── */
+.blur-in {
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateY(20px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.blur-in.revealed {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+/* ── Bounce entrance ── */
+.bounce-in {
+  opacity: 0;
+  transform: scale(0.3);
+  transition: opacity 0.5s, transform 0.7s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+.bounce-in.revealed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ── Text reveal from bottom ── */
+.text-reveal-up {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.text-reveal-up.revealed {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ── 3D tilt on hover ── */
+.tilt-hover {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tilt-hover:hover {
+  transform: perspective(800px) rotateX(2deg) rotateY(-3deg) translateZ(10px);
+}
+
+/* ── Gradient border glow ── */
+.gradient-border {
+  position: relative;
+  border: none !important;
+  overflow: hidden;
+}
+.gradient-border::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--red), var(--yellow), var(--red));
+  background-size: 300% 300%;
+  animation: gradientBorder 4s ease infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+@keyframes gradientBorder {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ── Parallax-style gradient backgrounds ── */
+.parallax-bg {
+  position: relative;
+  overflow: hidden;
+}
+.parallax-bg::before {
+  content: '';
+  position: absolute;
+  top: -30%;
+  left: -10%;
+  width: 120%;
+  height: 160%;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(207, 17, 25, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(246, 185, 22, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+.parallax-bg > * { position: relative; z-index: 1; }
+
+/* ── Floating particles overlay ── */
+.particles {
+  position: relative;
+  overflow: hidden;
+}
+.particles::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, rgba(207, 17, 25, 0.15), transparent),
+    radial-gradient(2px 2px at 30% 60%, rgba(246, 185, 22, 0.12), transparent),
+    radial-gradient(2px 2px at 50% 40%, rgba(207, 17, 25, 0.1), transparent),
+    radial-gradient(2px 2px at 70% 80%, rgba(246, 185, 22, 0.15), transparent),
+    radial-gradient(2px 2px at 90% 30%, rgba(207, 17, 25, 0.1), transparent),
+    radial-gradient(3px 3px at 20% 90%, rgba(246, 185, 22, 0.08), transparent),
+    radial-gradient(2px 2px at 60% 10%, rgba(207, 17, 25, 0.12), transparent),
+    radial-gradient(2px 2px at 80% 50%, rgba(246, 185, 22, 0.1), transparent);
+  animation: particleDrift 20s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes particleDrift {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-20px, -15px); }
+}
+.particles > * { position: relative; z-index: 1; }
+
+/* ── Pulsing dot indicator ── */
+.pulse-dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  animation: pulseDot 2s ease-in-out infinite;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(207, 17, 25, 0.4); }
+  50% { opacity: 0.8; transform: scale(1.2); box-shadow: 0 0 0 8px rgba(207, 17, 25, 0); }
+}
+
+/* ── Stat number glow ── */
+.stat-number {
+  text-shadow: 0 0 40px rgba(207, 17, 25, 0.15);
+}
+
+/* ── Stat item dividers ── */
+.stat-item { position: relative; }
+.stat-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 20%;
+  height: 60%; width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--line), transparent);
+}
+@media (max-width: 768px) {
+  .stat-item:nth-child(2)::after { display: none; }
+}
+@media (max-width: 430px) {
+  .stat-item:not(:last-child)::after { display: none; }
+}
+
+/* ── Trust strip bottom line ── */
+.trust-strip { position: relative; }
+.trust-strip::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--red), var(--yellow), var(--red), transparent);
+  opacity: 0.3;
+}
+
+/* ── Why card icon animation ── */
+.why-icon {
+  display: inline-block;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.why-card:hover .why-icon {
+  transform: scale(1.2) rotate(-5deg);
+}
+
+/* ── Step number glow ── */
+.step-num {
+  text-shadow: 0 0 20px rgba(207, 17, 25, 0.2);
+}
+
+/* ── Testimonial quote mark ── */
+.testimonial-card blockquote {
+  position: relative;
+}
+.testimonial-card blockquote::before {
+  content: '\201C';
+  position: absolute;
+  top: -20px; left: -8px;
+  font-family: "Playfair Display", serif;
+  font-size: 60px;
+  color: rgba(207, 17, 25, 0.1);
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* ── Footer quote style ── */
+.site-footer blockquote {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  border-left: 3px solid var(--yellow);
+  padding-left: 16px;
+}
+
+/* ── Info hero gradient orb ── */
+.info-hero {
+  position: relative;
+  overflow: hidden;
+}
+.info-hero::before {
+  content: '';
+  position: absolute;
+  bottom: -50%; right: -20%;
+  width: 60%; height: 100%;
+  background: radial-gradient(ellipse, rgba(246, 185, 22, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+.info-hero > * { position: relative; z-index: 1; }
+
+/* ── Gradient section line variant ── */
+.section-line-gradient {
+  width: 80px; height: 3px;
+  background: linear-gradient(90deg, var(--red), var(--yellow));
+  margin-bottom: 20px;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+}
+.revealed .section-line-gradient,
+.section-line-gradient.revealed {
+  transform: scaleX(1);
+}
+
+/* ── Section separator decoration ── */
+.section-separator {
+  width: 100%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line), var(--red), var(--line), transparent);
+  margin: 60px 0;
+  position: relative;
+  overflow: visible;
+}
+.section-separator::after {
+  content: '\2726';
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--white);
+  padding: 0 12px;
+  color: var(--red);
+  font-size: 14px;
+}
+
+/* ── Shimmer loading placeholder ── */
+.content-loading {
+  background: linear-gradient(90deg, #f0ebe6 25%, #e8e0d8 50%, #f0ebe6 75%);
+  background-size: 200% 100%;
+  animation: loadShimmer 1.5s ease-in-out infinite;
+  padding: 60px;
+  text-align: center;
+  border-radius: 8px;
+  color: var(--muted);
+}
+@keyframes loadShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Active timeline dot pulse ── */
+.at-active .at-dot { position: relative; }
+.at-active .at-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--red);
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+/* ── Timeline marker year display font ── */
+.timeline-marker span {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+}
+
+/* ── Image morph on hover ── */
+.img-morph {
+  transition: border-radius 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s;
+}
+.img-morph:hover {
+  border-radius: 20px;
+  transform: scale(1.02);
+}
+
+/* ── Enhanced button gold gradient ── */
+.button.gold {
+  background: linear-gradient(135deg, var(--yellow) 0%, #e8a800 100%);
+  background-size: 200% auto;
+  transition: transform 0.3s, box-shadow 0.3s, background-position 0.5s;
+}
+.button.gold:hover {
+  background-position: right center;
+}
+
+/* ── Wavy underline decoration ── */
+.wavy-underline {
+  text-decoration-style: wavy;
+  text-decoration-color: var(--red);
+  text-underline-offset: 6px;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* ── Typewriter cursor ── */
+.typewriter-cursor::after {
+  content: '|';
+  color: var(--red);
+  animation: cursorBlink 1s step-end infinite;
+  margin-left: 2px;
+}
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ── Reduced motion for new effects ── */
+@media (prefers-reduced-motion: reduce) {
+  .blur-in, .bounce-in, .text-reveal-up {
+    opacity: 1; filter: none; transform: none;
+    clip-path: none; transition: none;
+  }
+  .gradient-border::after { animation: none; }
+  .particles::after { animation: none; }
+  .tilt-hover:hover { transform: none; }
+  .typewriter-cursor::after { animation: none; }
+  .pulse-dot { animation: none; }
+  .at-active .at-dot::after { animation: none; }
+  .content-loading { animation: none; }
+  .watermark::before { display: none; }
 }

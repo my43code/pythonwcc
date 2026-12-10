@@ -25,7 +25,7 @@ export default function LeadershipPage() {
 
   return <div className="informational-page" ref={revealRef}>
     <section className="info-hero">
-      <div className="section-line reveal" />
+      <div className="section-line-gradient reveal" />
       <p className="eyebrow reveal-left">Leadership Team</p>
       <h1 className="reveal-left" style={{ transitionDelay: "0.1s" }}>People who lead with courage, compassion and accountability.</h1>
       <p className="lead narrow reveal-left" style={{ transitionDelay: "0.2s" }}>
@@ -34,7 +34,7 @@ export default function LeadershipPage() {
     </section>
 
     {/* ── Stats ── */}
-    {staff.length > 0 && <section className="stats-row" aria-label="Team stats" style={{ paddingBlock: 40 }}>
+    {staff.length > 0 && <section className="stats-row watermark" data-watermark="Team" aria-label="Team stats" style={{ paddingBlock: 40 }}>
       <div className="stat-item reveal" ref={staffCountRef}><span className="stat-number">{staffCount}</span><span className="stat-label">Team members</span></div>
       <div className="stat-item reveal" style={{ transitionDelay: "0.15s" }}><span className="stat-number">{positions.length || "—"}</span><span className="stat-label">Departments</span></div>
       <div className="stat-item reveal" style={{ transitionDelay: "0.3s" }}><span className="stat-number">PCU</span><span className="stat-label">International faculty</span></div>

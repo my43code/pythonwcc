@@ -48,7 +48,7 @@ export default function NewsPage() {
 
   return <div className="informational-page" ref={revealRef}>
     <section className="info-hero">
-      <div className="section-line reveal" />
+      <div className="section-line-gradient reveal" />
       <p className="eyebrow reveal-left">News & Events</p>
       <h1 className="reveal-left" style={{ transitionDelay: "0.1s" }}>What's happening at WCC.</h1>
       <p className="lead narrow reveal-left" style={{ transitionDelay: "0.2s" }}>
@@ -79,10 +79,10 @@ export default function NewsPage() {
     </section>}
 
     {/* ── News grid ── */}
-    {remaining.length > 0 && <section className="section">
-      <div className="reveal-left" style={{ marginBottom: 30 }}><div className="section-line" /><p className="eyebrow">Latest News</p><h2>From the WCC community</h2></div>
+    {remaining.length > 0 && <section className="section watermark parallax-bg" data-watermark="News">
+      <div className="reveal-left" style={{ marginBottom: 30 }}><div className="section-line-gradient" /><p className="eyebrow">Latest News</p><h2>From the WCC community</h2></div>
       <div className="news-grid">
-        {remaining.map((item, index) => <article key={item.id} className="news-card reveal card-lift" style={{ transitionDelay: `${index * 0.1}s` }}>
+        {remaining.map((item, index) => <article key={item.id} className="news-card reveal card-lift tilt-hover" style={{ transitionDelay: `${index * 0.1}s` }}>
           {item.image_url && <div className="news-card-image img-zoom"><img src={item.image_url} alt="" /></div>}
           {item.video_url && !item.image_url && <VideoEmbed url={item.video_url} />}
           <div className="news-card-body">
@@ -101,9 +101,10 @@ export default function NewsPage() {
     </section>}
 
     {/* ── Events + Calendar ── */}
-    <section className="events-calendar">
+    <div className="section-separator" aria-hidden="true" />
+    <section className="events-calendar particles">
       <div className="events-column reveal-left">
-        <div className="section-line" />
+        <div className="section-line-gradient" />
         <p className="eyebrow">Upcoming Events</p>
         <h2>Plan your next campus visit.</h2>
         <p style={{ color: "var(--muted)", fontSize: 14, lineHeight: 1.7, marginBottom: 20 }}>Mark your calendar for WCC events, orientation days, workshops and community gatherings.</p>
