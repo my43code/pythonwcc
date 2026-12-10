@@ -94,18 +94,9 @@ export default function SiteLayout({ children }) {
   return <div className="site-shell">
     <a className="skip-link" href="#main-content">Skip to main content</a>
     <div className="header-wrap">
-      <div className="utility-bar">
-        <div className="utility-brand">
-          <img className="utility-logo" src="/images/wcc-logo.png" alt="" />
-          <div>
-            <strong>Waigani Christian College<span className="utility-dash">-</span>Tertiary Education</strong>
-            <p><span className="verse-ref">Matthew 6:33 —</span> <span className="verse-open">{"“"}</span>But seek ye first the kingdom of God, and His righteousness; and all these things shall be added unto you<span className="verse-close">{"”"}</span></p>
-          </div>
-        </div>
-        <div className="utility-links"><a href="tel:+6753424899">+675 342 4899</a><Link to="/admissions">Admissions</Link><Link to="/admin/login">Staff login</Link></div>
-      </div>
+      <div className="utility-bar"><span>Matthew 6:33 · Seek first the kingdom of God</span><div><a href="tel:+6753424899">+675 342 4899</a><Link to="/admissions">Admissions</Link><Link to="/admin/login">Staff login</Link></div></div>
       <header className={`site-header${scrolled ? " scrolled" : ""}`}>
-        <Link className="brand" to="/"><img className="brand-logo" src="/images/wcc-logo.png" alt="Waigani Christian College crest" /><span>Waigani Christian College<small>Tertiary Education</small></span></Link>
+        <Link className="brand" to="/"><img className="brand-logo" src="/images/wcc-logo.png" alt="Waigani Christian College crest" /><span>Waigani Christian College<small>Tertiary Education</small><em className="brand-verse"><b>Matthew 6:33 —</b> {"“"}But seek ye first the kingdom of God, and His righteousness; and all these things shall be added unto you{"”"}</em></span></Link>
         <nav className={mobileOpen ? "open" : ""} aria-label="Main navigation" onClickCapture={event => { if (event.target.closest("a")) closeNavigation(); }}>
           <NavLink to="/" end>Home</NavLink>
           {menus.map(menu => <div className={`nav-group ${openMenu === menu.label ? "open" : ""}`} key={menu.label} onMouseEnter={() => setOpenMenu(menu.label)} onMouseLeave={() => setOpenMenu(null)}>
