@@ -74,6 +74,8 @@ input:focus,textarea:focus { outline:2px solid #a7c7bc; border-color:var(--green
 .form-error,.alert { color:#9c2e2e; background:#fff0ee; border:1px solid #f2cbc6; padding:12px; border-radius:3px; }
 .login-art { position:relative; overflow:hidden; background:linear-gradient(140deg,rgba(23,19,16,.96),rgba(170,9,16,.96)); color:white; display:flex; flex-direction:column; justify-content:flex-end; padding:10vw; border-left:7px solid var(--lime); }
 .login-watermark { position:absolute; width:min(54vw,700px); top:-14%; right:-12%; opacity:.12; filter:grayscale(1); }
+.forgot-link { margin-top:12px; font-size:13px; }.forgot-link a { color:var(--green); font-weight:600; text-decoration:none; }.forgot-link a:hover { text-decoration:underline; }
+.forgot-back-link { margin-top:20px; font-size:14px; }.forgot-back-link a { color:var(--green); font-weight:600; text-decoration:none; }.forgot-back-link a:hover { text-decoration:underline; }
 .login-art blockquote { font-family:"Libre Franklin"; font-size:42px; margin:0 0 20px; max-width:620px; }.login-art span { color:var(--lime); }
 .admin-shell { min-height:100vh; display:grid; grid-template-columns:245px 1fr; background:#f6f7f5; }
 .admin-shell aside { background:var(--navy); color:white; padding:28px 22px; display:flex; flex-direction:column; position:sticky; top:0; height:100vh; border-right:5px solid var(--lime); }

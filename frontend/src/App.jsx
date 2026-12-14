@@ -10,8 +10,10 @@ import FeesPage from "./pages/FeesPage";
 import GalleryPage from "./pages/GalleryPage";
 import HomePage from "./pages/HomePage";
 import LeadershipPage from "./pages/LeadershipPage";
+import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import LoginPage from "./pages/LoginPage";
 import NewsPage from "./pages/NewsPage";
+import ResetPasswordPage from "./pages/ResetPasswordPage";
 import ProgramsPage from "./pages/ProgramsPage";
 import SiteMapPage from "./pages/SiteMapPage";
 import { navigate, usePath } from "./services/router";
@@ -19,6 +21,8 @@ import { navigate, usePath } from "./services/router";
 export default function App() {
   const path = usePath();
   if (path === "/admin/login") return <LoginPage />;
+  if (path === "/admin/forgot-password") return <ForgotPasswordPage />;
+  if (path === "/admin/reset-password") return <ResetPasswordPage />;
   if (path === "/admin" || path.startsWith("/admin/")) {
     const resource = path.split("/")[2];
     return <AdminLayout path={path}>{resource === "inquiries" ? <ContactInboxPage /> : resource ? <ResourcePage resource={resource} /> : <DashboardPage />}</AdminLayout>;
