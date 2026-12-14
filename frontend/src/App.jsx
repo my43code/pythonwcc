@@ -13,6 +13,7 @@ import LeadershipPage from "./pages/LeadershipPage";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import LoginPage from "./pages/LoginPage";
 import NewsPage from "./pages/NewsPage";
+import AuthCallbackPage from "./pages/AuthCallbackPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import ProgramsPage from "./pages/ProgramsPage";
 import SiteMapPage from "./pages/SiteMapPage";
@@ -23,6 +24,7 @@ export default function App() {
   if (path === "/admin/login") return <LoginPage />;
   if (path === "/admin/forgot-password") return <ForgotPasswordPage />;
   if (path === "/admin/reset-password") return <ResetPasswordPage />;
+  if (path === "/auth/callback") return <AuthCallbackPage />;
   if (path === "/admin" || path.startsWith("/admin/")) {
     const resource = path.split("/")[2];
     return <AdminLayout path={path}>{resource === "inquiries" ? <ContactInboxPage /> : resource ? <ResourcePage resource={resource} /> : <DashboardPage />}</AdminLayout>;

@@ -24,7 +24,7 @@ export async function resetPasswordForEmail(email) {
   await fetch(`${SUPABASE_URL}/auth/v1/recover`, {
     method: "POST",
     headers,
-    body: JSON.stringify({ email, gotrue_meta_security: { captcha_token: "" } }),
+    body: JSON.stringify({ email, redirect_to: `${SITE_URL}/auth/callback`, gotrue_meta_security: { captcha_token: "" } }),
   });
 }
 
