@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { api, setToken } from "../services/api";
+import { setToken } from "../services/api";
+import { signIn } from "../services/supabase";
 import { Link, useNavigate } from "../services/router";
 
 export default function LoginPage() {
@@ -9,7 +10,7 @@ export default function LoginPage() {
   const [busy, setBusy] = useState(false);
   async function submit(event) {
     event.preventDefault(); setBusy(true); setError("");
-    try { const data = await api("/auth/login", { method: "POST", body: JSON.stringify(form) }); setToken(data.access_token); navigate("/admin"); }
+    try { const data = await signIn(form.email, form.password); setToken(data.access_token); navigate("/admin"); }
     catch (err) { setError(err.message); } finally { setBusy(false); }
   }
   return (

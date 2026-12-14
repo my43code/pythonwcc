@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { api } from "../services/api";
+import { updatePassword } from "../services/supabase";
 import { Link, useNavigate } from "../services/router";
 
 export default function ResetPasswordPage() {
@@ -28,10 +28,7 @@ export default function ResetPasswordPage() {
     setBusy(true);
     setError("");
     try {
-      await api("/auth/reset-password", {
-        method: "POST",
-        body: JSON.stringify({ access_token: token, new_password: password }),
-      });
+      await updatePassword(token, password);
       setDone(true);
     } catch (err) {
       setError(err.message);

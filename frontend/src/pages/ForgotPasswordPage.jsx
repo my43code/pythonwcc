@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { api } from "../services/api";
+import { resetPasswordForEmail } from "../services/supabase";
 import { Link } from "../services/router";
 
 export default function ForgotPasswordPage() {
@@ -13,7 +13,7 @@ export default function ForgotPasswordPage() {
     setBusy(true);
     setError("");
     try {
-      await api("/auth/forgot-password", { method: "POST", body: JSON.stringify({ email }) });
+      await resetPasswordForEmail(email);
       setSent(true);
     } catch (err) {
       setError(err.message);
