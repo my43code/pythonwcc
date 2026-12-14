@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     app_name: str = "WCC Website API"
     environment: str = "development"
     api_prefix: str = "/api"
-    frontend_url: str = "http://localhost:5173"
+    frontend_url: str = "https://wcc.ac.pg"
     extra_cors_origins: str = ""
     supabase_url: str = ""
     supabase_anon_key: str = ""

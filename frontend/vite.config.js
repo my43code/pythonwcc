@@ -4,7 +4,7 @@ import { publicPaths } from "./src/services/siteMap.js";
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "VITE_");
-  const origin = new URL(env.VITE_SITE_URL || "https://slateblue-walrus-186934.hostingersite.com").origin;
+  const origin = new URL(env.VITE_SITE_URL || "https://wcc.ac.pg").origin;
   return {
     plugins: [react(), {
       name: "wcc-sitemap",
