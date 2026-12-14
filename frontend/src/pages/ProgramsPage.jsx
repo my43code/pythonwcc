@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { api, apiUrl } from "../services/api";
+import { api } from "../services/api";
 import { Link } from "../services/router";
 import useScrollReveal from "../hooks/useScrollReveal";
 
@@ -88,7 +88,7 @@ export default function ProgramsPage() {
                 <h3>Entry requirements</h3>
                 <ul>{program.entry_requirements.map((r, i) => <li key={i}>{r}</li>)}</ul>
               </div>}
-              {program.requirements_file && <a className="button small" href={apiUrl(`/programs/${program.id}/requirements`)} style={{ marginTop: 12 }}>Download requirements PDF</a>}
+              {program.requirements_file && <a className="button small" href={`${(import.meta.env.VITE_SUPABASE_URL || "https://raqxmodibyhbhsaneklr.supabase.co")}/storage/v1/object/public/program-requirements/${program.requirements_file}`} target="_blank" rel="noreferrer" style={{ marginTop: 12 }}>Download requirements PDF</a>}
               <div className="program-actions">
                 <Link className="button" to="/apply">Apply for this program</Link>
                 <Link className="button ghost" to="/fees">View fee details</Link>

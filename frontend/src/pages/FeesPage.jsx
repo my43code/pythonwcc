@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { api, apiUrl } from "../services/api";
+import { api } from "../services/api";
 import { Link } from "../services/router";
 import useScrollReveal from "../hooks/useScrollReveal";
 
@@ -61,10 +61,7 @@ export default function FeesPage() {
             <h3>{doc.title}</h3>
             {doc.description && <p>{doc.description}</p>}
           </div>
-          {doc.download_url
-            ? <a className="button small" href={doc.download_url} target="_blank" rel="noreferrer">Download</a>
-            : <a className="button small" href={apiUrl(`/documents/${doc.id}/download`)}>Download</a>
-          }
+          {doc.download_url && <a className="button small" href={doc.download_url} target="_blank" rel="noreferrer">Download</a>}
         </article>)}
       </div>
     </section>}
