@@ -67,6 +67,8 @@ export default function SiteLayout({ children }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const searchInput = useRef(null);
   const path = usePath();
   const footerRef = useScrollReveal();
@@ -78,21 +80,38 @@ export default function SiteLayout({ children }) {
 
   useEffect(() => {
     if (searchOpen) searchInput.current?.focus();
-    const closeOnEscape = event => { if (event.key === "Escape") { setSearchOpen(false); setOpenMenu(null); } };
+    const closeOnEscape = event => { if (event.key === "Escape") { setSearchOpen(false); setOpenMenu(null); setMobileOpen(false); } };
     document.addEventListener("keydown", closeOnEscape);
     return () => document.removeEventListener("keydown", closeOnEscape);
   }, [searchOpen]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
+    let raf;
+    const onScroll = () => {
+      if (raf) cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 60);
+        setShowBackToTop(window.scrollY > 500);
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        setScrollProgress(docH > 0 ? (window.scrollY / docH) * 100 : 0);
+      });
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); if (raf) cancelAnimationFrame(raf); };
   }, []);
+
+  useEffect(() => {
+    if (mobileOpen) document.body.style.overflow = "hidden";
+    else document.body.style.overflow = "";
+    return () => { document.body.style.overflow = ""; };
+  }, [mobileOpen]);
 
   const closeNavigation = () => { setOpenMenu(null); setMobileOpen(false); };
 
   return <div className="site-shell">
+    <div className="scroll-progress" style={{ width: `${scrollProgress}%` }} aria-hidden="true" />
     <a className="skip-link" href="#main-content">Skip to main content</a>
+    {mobileOpen && <div className="nav-backdrop visible" onClick={closeNavigation} aria-hidden="true" />}
     <div className="header-wrap">
       <div className="utility-bar"><span>Matthew 6:33 · Seek first the kingdom of God</span><div><a href="tel:+6753424899">+675 342 4899</a><Link to="/admissions">Admissions</Link><Link to="/admin/login">Staff login</Link></div></div>
       <header className={`site-header${scrolled ? " scrolled" : ""}`}>
@@ -106,7 +125,7 @@ export default function SiteLayout({ children }) {
           <NavLink to="/contact">Contact Us</NavLink>
         </nav>
         <div className="header-actions"><button className="search-button" type="button" aria-label="Search WCC website" aria-expanded={searchOpen} onClick={() => setSearchOpen(value => !value)}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg><span>Search</span></button><Link className="button small" to="/apply">Apply Now</Link></div>
-        <button className="mobile-menu-button" type="button" aria-label="Toggle navigation" aria-expanded={mobileOpen} onClick={() => setMobileOpen(value => !value)}><span /><span /><span /></button>
+        <button className={`mobile-menu-button${mobileOpen ? " active" : ""}`} type="button" aria-label="Toggle navigation" aria-expanded={mobileOpen} onClick={() => setMobileOpen(value => !value)}><span /><span /><span /></button>
       </header>
     </div>
     {searchOpen && <section className="site-search" role="search"><div className="search-inner"><div className="search-title"><p className="eyebrow">Search WCC</p><h2>What can we help you find?</h2></div><label><span className="sr-only">Search pages</span><input ref={searchInput} type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search programs, admissions, facilities and more" /></label><button className="search-close" type="button" aria-label="Close search" onClick={() => setSearchOpen(false)}>{"×"}</button><div className="search-results">{results.length ? results.map(([title, path]) => <Link key={path} to={path} onClick={() => setSearchOpen(false)}>{title}<span>{"→"}</span></Link>) : <p>No matching pages. Try "programs" or "admissions".</p>}</div></div></section>}
@@ -130,5 +149,6 @@ export default function SiteLayout({ children }) {
       </div>
       <div className="footer-dev">Developed by Manu Maso</div>
     </footer>
+    <button className={`back-to-top${showBackToTop ? " visible" : ""}`} type="button" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>{"↑"}</button>
   </div>;
 }

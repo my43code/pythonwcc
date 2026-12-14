@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-const REVEAL_SELECTORS = ".reveal, .reveal-left, .reveal-right, .reveal-scale, .img-clip-reveal, .footer-reveal";
+const REVEAL_SELECTORS = ".reveal, .reveal-left, .reveal-right, .reveal-scale, .img-clip-reveal, .footer-reveal, .stagger-children, .blur-in, .bounce-in, .text-reveal-up, .divider-slide";
 
 export default function useScrollReveal(options = {}) {
   const ref = useRef(null);

@@ -1,8 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api } from "../services/api";
 import { Link } from "../services/router";
 import useScrollReveal from "../hooks/useScrollReveal";
 import useCountUp from "../hooks/useCountUp";
+import useTypewriter from "../hooks/useTypewriter";
+import useMouseParallax from "../hooks/useMouseParallax";
+import useTextScramble from "../hooks/useTextScramble";
 
 const fallbackSlides = [
   { id: "f1", image_url: "/images/slides/pcu-delegates.jpg", eyebrow: "PCU–WCC partnership", heading: "Internationally aligned education, right here in Port Moresby.", description: "Applications are now open for the 2027 academic year.", button_text: "Explore programs", button_url: "/programs", button2_text: "Admissions information", button2_url: "/admissions" },
@@ -47,6 +50,10 @@ export default function HomePage() {
   const revealRef = useScrollReveal({ contentKey: `${programs.length}-${slides.length}-${testimonials.length}-${staff.length}` });
   const [programCount, programCountRef] = useCountUp(programs.length || 8, 1800);
   const [staffCount, staffCountRef] = useCountUp(staff.length || 15, 1600);
+  const [heroParallaxRef, heroOffset] = useMouseParallax(25);
+  const [typewriterText] = useTypewriter(["Faith-centred education", "International degrees", "Your future starts here", "Enrol for 2027"], { speed: 50, pause: 2500 });
+  const [whyTitle, whyTitleRef] = useTextScramble("A tertiary experience built for Papua New Guinea");
+  const touchStart = useRef(null);
 
   useEffect(() => {
     if (paused) return undefined;
@@ -78,24 +85,37 @@ export default function HomePage() {
 
   const showSlide = index => { setHeroTextVisible(false); setTimeout(() => setActiveSlide((index + slides.length) % slides.length), 100); };
 
+  const handleTouchStart = e => { touchStart.current = e.touches[0].clientX; };
+  const handleTouchEnd = e => {
+    if (touchStart.current === null) return;
+    const diff = touchStart.current - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) showSlide(diff > 0 ? activeSlide + 1 : activeSlide - 1);
+    touchStart.current = null;
+  };
+
   return <div ref={revealRef}>
     {/* ── Hero carousel ── */}
-    <section className="home-slider" aria-roledescription="carousel" aria-label="WCC campus highlights" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    <section className="home-slider" ref={heroParallaxRef} aria-roledescription="carousel" aria-label="WCC campus highlights" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
       {slides.map((slide, index) => <div className={`home-slide ${index === activeSlide ? "active" : ""}`} aria-hidden={index !== activeSlide} key={slide.id}>
-        {slide.image_url && <img src={slide.image_url} alt={index === activeSlide ? slide.heading : ""} />}
+        {slide.image_url && <img src={slide.image_url} alt={index === activeSlide ? slide.heading : ""} style={index === activeSlide ? { transform: `scale(1.08) translate(${heroOffset.x * 0.3}px, ${heroOffset.y * 0.3}px)` } : undefined} />}
         <div className="home-slide-overlay" />
-        <div className={`home-slide-content ${index === activeSlide && heroTextVisible ? "text-animate-in" : "text-animate-out"}`}>
+        <div className={`home-slide-content ${index === activeSlide && heroTextVisible ? "text-animate-in" : "text-animate-out"}`} style={index === activeSlide ? { transform: `translate(${heroOffset.x * -0.5}px, ${heroOffset.y * -0.5}px)` } : undefined}>
           <p className="eyebrow anim-fade-down">{slide.eyebrow}</p>
           <h1 className="anim-fade-up"><span className="shimmer-text">{slide.heading}</span></h1>
           <p className="anim-fade-up anim-delay-1">{slide.description}</p>
           <div className="actions anim-fade-up anim-delay-2">
-            {slide.button_text && <Link className="button gold glow-pulse" to={slide.button_url || "/programs"}>{slide.button_text}</Link>}
+            {slide.button_text && <Link className="button gold glow-pulse hero-cta-ring" to={slide.button_url || "/programs"}>{slide.button_text}</Link>}
             {slide.button2_text && <Link className="button outline-light" to={slide.button2_url || "/admissions"}>{slide.button2_text}</Link>}
           </div>
         </div>
       </div>)}
       <div className="deco-ring float-anim" style={{ width: 120, height: 120, top: "12%", right: "8%", borderColor: "var(--yellow)" }} aria-hidden="true" />
+      <div className="deco-ring spin-slow" style={{ width: 80, height: 80, bottom: "18%", right: "5%", borderColor: "rgba(246,185,22,0.3)" }} aria-hidden="true" />
       <div className="deco-dot float-anim-slow" style={{ width: 10, height: 10, bottom: "25%", right: "15%", background: "var(--yellow)", opacity: 0.25 }} aria-hidden="true" />
+      <div className="deco-dot float-anim" style={{ width: 6, height: 6, top: "30%", left: "12%", background: "rgba(255,255,255,0.2)" }} aria-hidden="true" />
+      <div className="slide-counter" aria-hidden="true"><strong>{String(activeSlide + 1).padStart(2, "0")}</strong> / {String(slides.length).padStart(2, "0")}</div>
+      <div className="hero-deco-line" aria-hidden="true" />
+      <span className="swipe-hint">Swipe</span>
       <button className="slider-arrow previous" type="button" aria-label="Previous slide" onClick={() => showSlide(activeSlide - 1)}>{"‹"}</button>
       <button className="slider-arrow next" type="button" aria-label="Next slide" onClick={() => showSlide(activeSlide + 1)}>{"›"}</button>
       <div className="slider-controls">
@@ -114,6 +134,11 @@ export default function HomePage() {
       <span className="trust-divider" aria-hidden="true">|</span>
       <span>Waigani, Port Moresby</span>
     </section>
+    {/* ── Typewriter strip ── */}
+    <div className="gradient-line" aria-hidden="true" />
+    <div className="typewriter-strip" style={{ textAlign: "center", padding: "18px 20px", background: "var(--cream)", fontSize: 14, fontWeight: 700, color: "var(--red)", letterSpacing: "0.03em" }}>
+      {typewriterText}<span className="tw-cursor" aria-hidden="true" />
+    </div>
 
     {/* ── Animated stats ── */}
     <section className="stats-row watermark particles" data-watermark="2027" aria-label="WCC at a glance">
@@ -124,15 +149,15 @@ export default function HomePage() {
     </section>
 
     {/* ── Why choose WCC ── */}
-    <section className="section why-section watermark parallax-bg" data-watermark="Excellence">
+    <section className="section why-section watermark parallax-bg morph-bg" data-watermark="Excellence">
       <div className="split">
-        <div className="reveal-left"><div className="section-line-gradient" /><p className="eyebrow">Why Choose WCC</p><h2>A tertiary experience built for Papua New Guinea</h2></div>
+        <div className="reveal-left"><div className="section-line-gradient" /><p className="eyebrow">Why Choose WCC</p><h2 ref={whyTitleRef}>{whyTitle}</h2></div>
         <p className="section-copy reveal-right">We combine the credibility of an international university partnership with the heart of a Christ-centred learning community. Your education here equips you for a career and a calling.</p>
       </div>
-      <div className="why-grid">
-        {whyCards.map((card, index) => <article key={card.id || card.title} className="why-card reveal card-lift card-shine" style={{ transitionDelay: `${index * 0.1}s` }}>
+      <div className="why-grid stagger-children reveal">
+        {whyCards.map((card, index) => <article key={card.id || card.title} className="why-card card-lift card-shine card-glow tilt-hover-3d">
           {card.icon && <span className="why-icon">{card.icon}</span>}
-          {card.image_url && <div className="why-card-image img-zoom"><img src={card.image_url} alt={card.title} /></div>}
+          {card.image_url && <div className="why-card-image img-zoom img-shimmer"><img src={card.image_url} alt={card.title} /></div>}
           <h3>{card.title}</h3>
           <p>{card.content}</p>
         </article>)}
@@ -145,16 +170,16 @@ export default function HomePage() {
       <div className="reveal-left"><div className="section-line-gradient" /><p className="eyebrow">Study at WCC</p><h2>Programs shaped for Papua New Guinea</h2></div>
       <p className="section-copy reveal-right">Build practical skills, strong character and the confidence to serve your community. Our programs connect learning with real experience.</p>
     </section>
-    <section className="program-grid reveal">
-      {programs.slice(0, 6).map((program, index) => <article key={program.id || program.title} className="reveal card-lift card-shine tilt-hover" style={{ transitionDelay: `${index * 0.12}s` }}>
+    <section className="program-grid stagger-children reveal">
+      {programs.slice(0, 6).map((program, index) => <article key={program.id || program.title} className="card-lift card-shine card-glow tilt-hover">
         <span>0{index + 1} · {program.award}</span>
         <h3>{program.title}</h3>
         <p>{program.duration}{program.fees ? ` · ${program.fees}` : ""}</p>
         {program.summary && <p className="program-summary-text">{program.summary}</p>}
-        <Link className="anim-underline" to="/programs">View program →</Link>
+        <Link className="anim-underline" to="/programs">View program <span className="feature-arrow">→</span></Link>
       </article>)}
     </section>
-    {programs.length > 0 && <div className="section-cta-row reveal"><Link className="button" to="/programs">View all {programs.length} programs →</Link><Link className="button ghost" to="/fees">See fee structure</Link></div>}
+    {programs.length > 0 && <div className="section-cta-row reveal"><Link className="button hover-grow" to="/programs">View all {programs.length} programs →</Link><Link className="button ghost hover-grow" to="/fees">See fee structure</Link></div>}
 
     {/* ── Banners / posters ── */}
     {banners.length > 0 && <section className="section banners-section">
@@ -168,10 +193,10 @@ export default function HomePage() {
     </section>}
 
     {/* ── Testimonials ── */}
-    {testimonials.length > 0 && <section className="section testimonials-section watermark" data-watermark="Voices">
+    {testimonials.length > 0 && <section className="section testimonials-section watermark gradient-mesh" data-watermark="Voices">
       <div className="reveal-left"><div className="section-line-gradient" /><p className="eyebrow">Student voices</p><h2>What our community says</h2></div>
-      <div className="testimonials-grid">
-        {testimonials.map((t, index) => <article key={t.id} className="testimonial-card reveal card-lift" style={{ transitionDelay: `${index * 0.12}s` }}>
+      <div className="testimonials-grid stagger-children reveal">
+        {testimonials.map((t) => <article key={t.id} className="testimonial-card card-lift card-glow">
           <blockquote>"{t.quote}"</blockquote>
           <div className="testimonial-author">
             {t.photo_url ? <img src={t.photo_url} alt={t.name} className="testimonial-photo" /> : <span className="testimonial-initials">{t.name.split(" ").map(w => w[0]).slice(0, 2).join("")}</span>}
@@ -183,14 +208,14 @@ export default function HomePage() {
 
     {/* ── Leadership preview ── */}
     <div className="section-separator" aria-hidden="true" />
-    {staff.length > 0 && <section className="section staff-preview-section parallax-bg">
+    {staff.length > 0 && <section className="section staff-preview-section parallax-bg dots-bg">
       <div className="split">
         <div className="reveal-left"><div className="section-line-gradient" /><p className="eyebrow">Our People</p><h2>Meet the team leading WCC</h2></div>
         <p className="section-copy reveal-right">Our leadership team brings together experienced educators, administrators and church leaders dedicated to building the next generation of Papua New Guinea's professionals.</p>
       </div>
-      <div className="staff-preview-grid">
-        {staff.map((person, index) => <article key={person.id} className="staff-preview-card reveal card-lift" style={{ transitionDelay: `${index * 0.12}s` }}>
-          <div className="staff-preview-photo img-zoom">
+      <div className="staff-preview-grid stagger-children reveal">
+        {staff.map((person) => <article key={person.id} className="staff-preview-card card-lift card-glow">
+          <div className="staff-preview-photo img-zoom img-shimmer">
             {person.photo_url ? <img src={person.photo_url} alt={person.name} /> : <span>{person.name.split(" ").map(p => p[0]).slice(0, 2).join("")}</span>}
           </div>
           <div className="staff-preview-info">
@@ -200,7 +225,7 @@ export default function HomePage() {
           </div>
         </article>)}
       </div>
-      <div className="section-cta-row reveal"><Link className="button ghost" to="/leadership">Meet the full team →</Link></div>
+      <div className="section-cta-row reveal"><Link className="button ghost hover-grow" to="/leadership">Meet the full team →</Link></div>
     </section>}
 
     {/* ── Quick links ── */}
@@ -224,20 +249,20 @@ export default function HomePage() {
     </section>
 
     {/* ── Campus gallery ── */}
-    {gallery.length > 0 && <section className="section campus-gallery-section watermark" data-watermark="Campus">
+    {gallery.length > 0 && <section className="section campus-gallery-section watermark morph-bg" data-watermark="Campus">
       <div className="reveal-left"><div className="section-line-gradient" /><p className="eyebrow">Campus life</p><h2>See what life at WCC looks like</h2></div>
-      <div className="campus-gallery-grid campus-gallery-grid-8">
-        {gallery.map((item, index) => <div key={item.id} className={`campus-gallery-item reveal-scale img-zoom${index === 0 ? " campus-gallery-featured" : ""}`} style={{ transitionDelay: `${index * 0.08}s` }}>
+      <div className="campus-gallery-grid campus-gallery-grid-8 stagger-children reveal">
+        {gallery.map((item, index) => <div key={item.id} className={`campus-gallery-item img-zoom img-shimmer${index === 0 ? " campus-gallery-featured" : ""}`}>
           <img src={item.url} alt={item.alt_text || item.title} loading="lazy" />
           {item.title && <span className="gallery-overlay-title">{item.title}</span>}
         </div>)}
       </div>
-      <div className="section-cta-row reveal"><Link className="button ghost" to="/gallery">View full gallery →</Link></div>
+      <div className="section-cta-row reveal"><Link className="button ghost hover-grow" to="/gallery">View full gallery →</Link></div>
     </section>}
 
     {/* ── News + Events side by side ── */}
     <div className="section-separator" aria-hidden="true" />
-    <section className="home-news-events-section particles">
+    <section className="home-news-events-section particles dots-bg">
       {news.length > 0 && <div className="home-news-col">
         <div className="reveal-left"><div className="section-line-gradient" /><p className="eyebrow">News & Updates</p><h2>Latest from the WCC community</h2></div>
         <div className="home-news-stack">
@@ -276,7 +301,7 @@ export default function HomePage() {
     </section>
 
     {/* ── FAQ accordion ── */}
-    <section className="section faq-section watermark parallax-bg" data-watermark="FAQ">
+    <section className="section faq-section watermark parallax-bg gradient-mesh" data-watermark="FAQ">
       <div className="split">
         <div className="reveal-left"><div className="section-line-gradient" /><p className="eyebrow">Frequently Asked Questions</p><h2>Everything you need to know</h2></div>
         <p className="section-copy reveal-right">Find answers to the most common questions about studying at WCC. For anything else, our admissions team is happy to help.</p>
@@ -290,7 +315,7 @@ export default function HomePage() {
           <div className="faq-answer"><p>{item.content}</p></div>
         </div>)}
       </div>
-      <div className="section-cta-row reveal"><Link className="button ghost" to="/contact">Still have questions? Contact us →</Link></div>
+      <div className="section-cta-row reveal"><Link className="button ghost hover-grow" to="/contact">Still have questions? Contact us →</Link></div>
     </section>
 
     {/* ── CTA ── */}
@@ -298,13 +323,14 @@ export default function HomePage() {
       <div className="deco-ring float-anim" style={{ width: 200, height: 200, top: -40, right: -40, borderColor: "var(--yellow)" }} aria-hidden="true" />
       <div className="deco-ring spin-slow" style={{ width: 100, height: 100, bottom: 20, left: "10%", borderColor: "#ffffff40" }} aria-hidden="true" />
       <div className="deco-dot float-anim-slow" style={{ width: 14, height: 14, top: "30%", left: "25%", background: "#ffffff20" }} aria-hidden="true" />
+      <div className="deco-dot float-anim" style={{ width: 8, height: 8, bottom: "15%", right: "20%", background: "#ffffff15" }} aria-hidden="true" />
       <p className="eyebrow">Your next chapter</p>
-      <h2>A place to learn, belong and make a difference.</h2>
+      <h2 className="glow-text">A place to learn, belong and make a difference.</h2>
       <p className="cta-subtitle">Join a growing community of students choosing faith-centred education in Papua New Guinea.</p>
       <div className="actions">
-        <Link className="button cream glow-pulse" to="/apply">Apply now</Link>
-        <Link className="button outline-light" to="/fees">View fee structure</Link>
-        <Link className="button outline-light" to="/contact">Talk to admissions</Link>
+        <Link className="button cream glow-pulse hover-grow" to="/apply">Apply now</Link>
+        <Link className="button outline-light hover-grow" to="/fees">View fee structure</Link>
+        <Link className="button outline-light hover-grow" to="/contact">Talk to admissions</Link>
       </div>
     </section>
   </div>;
